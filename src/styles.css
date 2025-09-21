@@ -1,1 +1,18 @@
 /* You can add global styles to this file, and also import other style files */
+body {
+  margin: 0px;
+  font-family: Arial;
+  /* Margin bottom by footer height */
+  margin-bottom: 60px;
+}
+html::-webkit-scrollbar {
+  display: none;
+}
+
+/* For IE, Edge */
+html {
+  -ms-overflow-style: none;  /* hides scrollbar */
+  position: relative;
+  min-height: 100%;
+  scrollbar-width: none;
+}
