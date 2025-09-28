@@ -1,6 +1,6 @@
 <section class="listing">
-  <p class="listing-location"> {{gymLocation().id}}</p>
   <p class="listing-heading">{{ gymLocation().location }}</p>
   <p class="listing-location">{{ "rating: " + gymLocation().rating }}</p>
+  <a [routerLink]="['/gymDetails', gymLocation().id]">Learn More</a>
 </section>
 
