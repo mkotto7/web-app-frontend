@@ -1,7 +1,7 @@
 import {Component, inject} from '@angular/core';
 import {GymLocation} from '../gym-location/gym-location';
-import {GymlocationInfo} from '../interfaces/gymlocation'
-import {GymService} from '../services/gym'
+import {GymlocationInfo} from '../../interfaces/gymlocation'
+import {GymService} from '../../services/gym'
 
 @Component({
   selector: 'app-gym-view',
@@ -14,10 +14,8 @@ export class GymView {
   gymService: GymService = inject(GymService);
 
   constructor() {
-    this.loadGyms();
-  }
-
-  async loadGyms() {
-    this.gymLocations = await this.gymService.getAllGymLocations();
-  }
+    this.gymService.getAllGymLocations().then((gymLocationInfo: GymlocationInfo[]) => {
+      this.gymLocations = gymLocationInfo
+    })
+    }
 }

@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
-import {GymView} from './gym-view/gym-view';
-import {Header} from './header/header';
-import {Footer} from './footer/footer';
+import {Header} from './components/header/header';
+import {Footer} from './components/footer/footer';
+import {RouterModule} from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet, GymView, Header, Footer],
+  imports: [RouterModule, Header, Footer],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
