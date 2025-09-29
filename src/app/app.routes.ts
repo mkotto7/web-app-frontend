@@ -1,6 +1,7 @@
 import {GymView} from './components/gym-view/gym-view';
 import {Routes} from '@angular/router';
 import {GymDetails} from './components/gym-details/gym-details';
+import { TrainerView } from './components/trainer-view/trainer-view';
 
 const routeConfig: Routes = [
   {
@@ -12,6 +13,11 @@ const routeConfig: Routes = [
     path: 'gymDetails/:id',
     component: GymDetails,
     title: 'Specific gym details'
+  },
+  {
+    path: 'trainers',
+    component: TrainerView,
+    title: 'Trainers'
   }
 ];
 export default routeConfig;
