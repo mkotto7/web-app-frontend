@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import { TrainerDetailsInfo } from '../../interfaces/trainerdetails'
+import { TrainerDetailsInfo } from '../../interfaces/trainer-details-interface'
 
 @Component({
   selector: 'app-trainer-details',

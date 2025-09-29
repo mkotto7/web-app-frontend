@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { TrainerDetailsInfo } from '../interfaces/trainerdetails'
+import { TrainerDetailsInfo } from '../interfaces/trainer-details-interface'
 
 @Injectable({
   providedIn: 'root'

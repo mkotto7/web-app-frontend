@@ -1,7 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { TrainerService } from '../../services/trainer-service'
 import { TrainerDetails } from '../trainer-details/trainer-details'
-import { TrainerDetailsInfo } from '../../interfaces/trainerdetails'
+import { TrainerDetailsInfo } from '../../interfaces/trainer-details-interface'
 
 @Component({
   selector: 'app-trainer-view',
