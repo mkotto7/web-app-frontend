@@ -1,6 +1,13 @@
 <section class="listing">
-  <p class="listing-heading">{{ gymLocation().location }}</p>
-  <p class="listing-location">{{ "rating: " + gymLocation().rating }}</p>
-  <a [routerLink]="['/gymDetails', gymLocation().id]">Learn More</a>
+  <p  class="listing-heading" [routerLink]="['/gymDetails', gymLocation().id]"> {{gymLocation().location}} </p>
+  <p class="listing-rating">{{ gymLocation().rating }}</p>
+
+  <div class="gym-image">
+    <img
+    ngSrc="{{ getGymImageUrl(gymLocation().id) }}"
+    alt="Gym Image" fill
+    />
+  </div>
+
 </section>
 

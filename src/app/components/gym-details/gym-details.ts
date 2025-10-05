@@ -1,19 +1,22 @@
-import {Component, inject} from '@angular/core';
-import {ActivatedRoute} from '@angular/router';
-import {GymService} from '../../services/gym';
+import {Component, inject, input} from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import {GymlocationInfo} from '../../interfaces/gymlocation';
+import {GymService} from '../../services/gym';
 
 @Component({
   selector: 'app-gym-details',
-  imports: [],
+  standalone: true,
   templateUrl: './gym-details.html',
   styleUrl: './gym-details.css'
 })
 export class GymDetails {
-  route: ActivatedRoute = inject(ActivatedRoute);
-  gymLocationId = -1;
+  private route = inject(ActivatedRoute);
+  private gymService = inject(GymService);
+  gymLocation?: GymlocationInfo;
 
-  constructor() {
-    this.gymLocationId = Number(this.route.snapshot.params['id']);
+  gymLocationId!: number;
+  async ngOnInit() {
+    const  id = Number(this.route.snapshot.paramMap.get('id'));
+    this.gymLocation = await this.gymService.getGymLocation(id);
   }
 }

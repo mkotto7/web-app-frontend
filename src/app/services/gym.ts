@@ -12,6 +12,9 @@ export class GymService {
     const data = await fetch(this.url);
     return (await data.json()) ?? [];
   }
-
+  async getGymLocation(id: number): Promise<GymlocationInfo> {
+    const response = await fetch(`${this.url}/${id}`);
+    return (await response.json()) as GymlocationInfo;
+  }
 
 }

@@ -1,0 +1,13 @@
+.gym-image {
+  width: 400px;
+  height: 225px;
+  position: relative;
+}
+
+.listing-heading:hover{
+  color: red;
+  font-size: 20px;
+}
+
+
+
