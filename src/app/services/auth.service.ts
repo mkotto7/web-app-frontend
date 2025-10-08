@@ -8,7 +8,7 @@ export class AuthService {
 
   constructor(private http: HttpClient) {}
 
-  login(credentials: { email: string; password: string }): Observable<string> {
+  login(credentials: { username: string; password: string }): Observable<string> {
     return this.http.post<{ token: string }>(`${this.authUrl}/login`, credentials).pipe(
       map(response => response.token)
     );
