@@ -11,11 +11,14 @@ import {GymService} from '../../services/gym'
 })
 export class GymView {
   gymLocations: GymlocationInfo[] = [];
-  gymService: GymService = inject(GymService);
+  private gymService: GymService = inject(GymService);
 
   constructor() {
-    this.gymService.getAllGymLocations().then((gymLocationInfo: GymlocationInfo[]) => {
-      this.gymLocations = gymLocationInfo
-    })
-    }
+    this.gymService.getAllGymLocations().subscribe({
+      next: (gymLocationInfo: GymlocationInfo[]) => {
+        this.gymLocations = gymLocationInfo;
+      },
+      error: (err) => console.error('Error loading gyms:', err)
+    });
+  }
 }

@@ -25,6 +25,7 @@ export class LoginView {
       next: (token) => {
         this.authService.setToken(token);
         console.log('Login successful! Token:', token);
+        console.log(sessionStorage.getItem('token'));
       },
       error: (err) => {
         console.error('Login failed:', err);

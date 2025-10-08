@@ -4,7 +4,7 @@ import {Injectable} from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private authUrl = 'api/public';
+  private authUrl = '/api/public';
 
   constructor(private http: HttpClient) {}
 

@@ -1,4 +1,4 @@
-import {Component, inject, input} from '@angular/core';
+import {Component, inject, input, OnInit} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import {GymlocationInfo} from '../../interfaces/gymlocation';
 import {GymService} from '../../services/gym';
@@ -9,14 +9,18 @@ import {GymService} from '../../services/gym';
   templateUrl: './gym-details.html',
   styleUrl: './gym-details.css'
 })
-export class GymDetails {
+export class GymDetails implements OnInit {
   private route = inject(ActivatedRoute);
   private gymService = inject(GymService);
+
   gymLocation?: GymlocationInfo;
 
-  gymLocationId!: number;
-  async ngOnInit() {
-    const  id = Number(this.route.snapshot.paramMap.get('id'));
-    this.gymLocation = await this.gymService.getGymLocation(id);
+  ngOnInit() {
+    const id = Number(this.route.snapshot.paramMap.get('id'));
+    this.gymService.getGymLocation(id).subscribe({
+      next: (gym) => (this.gymLocation = gym),
+      error: (err) => console.error('Failed to load gym:', err),
+    });
   }
 }
+
