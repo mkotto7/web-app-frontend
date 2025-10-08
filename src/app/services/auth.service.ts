@@ -4,7 +4,7 @@ import {Injectable} from '@angular/core';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
-  private authUrl = 'api/public/users';
+  private authUrl = 'api/public';
 
   constructor(private http: HttpClient) {}
 
@@ -13,7 +13,6 @@ export class AuthService {
       map(response => response.token)
     );
   }
-
   setToken(token: string) {
     sessionStorage.setItem('token', token);
   }
