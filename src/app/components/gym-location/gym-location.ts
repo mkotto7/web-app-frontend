@@ -1,20 +1,29 @@
-import {Component, input} from '@angular/core';
+import {Component, inject, Input, input, OnInit} from '@angular/core';
 import {GymlocationInfo} from '../../interfaces/gymlocation';
 import {RouterLink} from '@angular/router';
-import {NgOptimizedImage} from '@angular/common';
+import {GymService} from '../../services/gym';
+import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-gym-location',
   imports: [
-    RouterLink,
-    NgOptimizedImage
+    RouterLink, CommonModule
   ],
   templateUrl: './gym-location.html',
   styleUrl: './gym-location.css'
 })
-export class GymLocation {
-  gymLocation = input.required<GymlocationInfo>();
+export class GymLocation implements OnInit {
+  @Input() gymLocation!: GymlocationInfo;
+  private gymService = inject(GymService);
+  gymImageUrl?: string;
 
-  getGymImageUrl(id: number): string {
-    return `http://localhost:8080/api/gyms/${id}/image`;
+  ngOnInit() {
+    if (this.gymLocation) {
+      this.gymService.getGymImage(this.gymLocation.id).subscribe({
+        next: (blob) => {
+          this.gymImageUrl = URL.createObjectURL(blob);
+        },
+        error: (err) => console.error('Failed to load image', err)
+      });
+    }
   }
 }

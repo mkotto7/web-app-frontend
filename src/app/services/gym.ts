@@ -1,20 +1,28 @@
-import {Injectable} from '@angular/core';
+import {inject, Injectable} from '@angular/core';
 import {GymlocationInfo} from '../interfaces/gymlocation';
+import {Observable} from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
 })
 export class GymService {
+  private http = inject(HttpClient);
   private url = '/api/gyms';
 
 
-  async getAllGymLocations(): Promise<GymlocationInfo[]> {
-    const data = await fetch(this.url);
-    return (await data.json()) ?? [];
+  getAllGymLocations(): Observable<GymlocationInfo[]> {
+    return this.http.get<GymlocationInfo[]>(this.url);
   }
-  async getGymLocation(id: number): Promise<GymlocationInfo> {
-    const response = await fetch(`${this.url}/${id}`);
-    return (await response.json()) as GymlocationInfo;
+
+  getGymLocation(id: number): Observable<GymlocationInfo> {
+    return this.http.get<GymlocationInfo>(`${this.url}/${id}`);
   }
+  getGymImage(id: number): Observable<Blob> {
+    return this.http.get(`${this.url}/${id}/image`, {
+      responseType: 'blob'
+    });
+  }
+
 
 }

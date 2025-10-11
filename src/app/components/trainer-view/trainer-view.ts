@@ -1,7 +1,7 @@
-import { Component, inject } from '@angular/core';
-import { TrainerService } from '../../services/trainer-service'
-import { TrainerDetails } from '../trainer-details/trainer-details'
-import { TrainerDetailsInfo } from '../../interfaces/trainer-details-interface'
+import {Component, inject} from '@angular/core';
+import {TrainerService} from '../../services/trainer-service'
+import {TrainerDetails} from '../trainer-details/trainer-details'
+import {TrainerDetailsInfo} from '../../interfaces/trainer-details-interface'
 
 @Component({
   selector: 'app-trainer-view',
@@ -14,10 +14,13 @@ export class TrainerView {
   trainerService: TrainerService = inject(TrainerService);
 
   constructor() {
-    this.trainerService
-      .getAllTrainers()
-      .then((trainerDetailsList: TrainerDetailsInfo[]) => {
-        this.trainerDetailsList = trainerDetailsList;
-      })
-  }
+    this.trainerService.getAllTrainers().subscribe({
+      next: (TrainerDetailsInfo: TrainerDetailsInfo[]) => {
+        this.trainerDetailsList = TrainerDetailsInfo;
+      },
+      error: (err) => console.error('Error loading trainers:', err)
+    });
+
+
+    }
 }
