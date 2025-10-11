@@ -2,7 +2,7 @@ import {bootstrapApplication, provideProtractorTestingSupport} from '@angular/pl
 import { App } from './app/app';
 import { provideRouter } from '@angular/router';
 import routeConfig from './app/app.routes';
-import {authInterceptor} from './app/services/auth.interceptor';
+import {authInterceptor} from './app/interceptors/auth-interceptor';
 import {provideHttpClient, withInterceptors} from '@angular/common/http';
 
 bootstrapApplication(App, {
