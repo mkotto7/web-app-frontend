@@ -19,7 +19,7 @@ export class GymService {
     return this.http.get<GymlocationInfo>(`${this.url}/${id}`);
   }
   getGymImage(id: number): Observable<Blob> {
-    return this.http.get(`${this.url}/gyms/${id}/image`, {
+    return this.http.get(`${this.url}/${id}/image`, {
       responseType: 'blob'
     });
   }

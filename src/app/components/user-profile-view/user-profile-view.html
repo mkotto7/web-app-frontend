@@ -1,6 +1,6 @@
 <section class="profile-container">
-  @if (user()) {
-    <app-user-details [userDetails]="user()!" />
+  @if (user) {
+    <app-user-details [userDetails]="user!" />
   } @else {
     <p>Something went wrong.</p>
   }

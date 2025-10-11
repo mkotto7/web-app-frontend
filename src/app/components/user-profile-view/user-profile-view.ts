@@ -13,11 +13,10 @@ import {UserService} from '../../services/user-service';
 export class UserProfileView implements OnInit {
   private userService = inject(UserService);
 
-  user: WritableSignal<UserInfo | undefined> = signal(undefined);
+  user?: UserInfo
 
   async ngOnInit(): Promise<void> {
-    const fetchedUser = await this.userService.getUser();
-    this.user.set(fetchedUser);
+    this.userService.getUser().subscribe(user => this.user = user);
   }
 }
 
