@@ -10,7 +10,7 @@
     MuscleGym
   </a>
 
-  <div id="pages" class="hidden md:flex space-x-6">
+  <div id="pages" class="hidden md:flex space-x-6 items-center">
     <div
       class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
       [routerLink]="['/']"
@@ -31,11 +31,20 @@
     </div>
 
     @if (!auth.isLoggedIn) {
-      <div
-        class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
-        [routerLink]="['/login']"
-      >
-        Login
+      <div class="flex space-x-4">
+        <div
+          class="cursor-pointer px-3 py-2 bg-indigo-600 text-white font-medium rounded-md hover:bg-indigo-700 transition-colors"
+          [routerLink]="['/login']"
+        >
+          Login
+        </div>
+
+        <div
+          class="cursor-pointer px-3 py-2 bg-gray-200 text-gray-800 font-medium rounded-md hover:bg-gray-300 transition-colors"
+          [routerLink]="['/register']"
+        >
+          Register
+        </div>
       </div>
     } @else {
       <div
