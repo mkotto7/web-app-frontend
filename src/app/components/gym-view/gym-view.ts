@@ -7,7 +7,6 @@ import {GymService} from '../../services/gym'
   selector: 'app-gym-view',
   imports: [GymLocation],
   templateUrl: './gym-view.html',
-  styleUrl: './gym-view.css'
 })
 export class GymView {
   gymLocations: GymlocationInfo[] = [];

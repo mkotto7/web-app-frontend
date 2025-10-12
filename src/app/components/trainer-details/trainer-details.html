@@ -1,2 +1,12 @@
-<p>{{ this.trainerDetails().specialty }}</p>
-<p>{{ this.trainerDetails().rating }}</p>
+<section
+  class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow mb-4 flex flex-col md:flex-row items-center justify-between"
+>
+  <div class="flex-1">
+    <p class="text-lg font-semibold text-indigo-600">
+      {{ this.trainerDetails().specialty }}
+    </p>
+    <p class="text-gray-500 mt-1">
+      Rating: {{ this.trainerDetails().rating }}
+    </p>
+  </div>
+</section>

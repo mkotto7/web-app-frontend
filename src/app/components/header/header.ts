@@ -8,9 +8,11 @@ import {AuthService} from '../../services/auth.service';
     RouterLink
   ],
   templateUrl: './header.html',
-  styleUrl: './header.css'
 })
 export class Header {
   auth = inject(AuthService);
-
+  isMenuOpen = false;
+  toggleMenu() {
+    this.isMenuOpen = !this.isMenuOpen;
+  }
 }

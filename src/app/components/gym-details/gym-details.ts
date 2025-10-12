@@ -7,7 +7,6 @@ import {GymService} from '../../services/gym';
   selector: 'app-gym-details',
   standalone: true,
   templateUrl: './gym-details.html',
-  styleUrl: './gym-details.css'
 })
 export class GymDetails implements OnInit {
   private route = inject(ActivatedRoute);

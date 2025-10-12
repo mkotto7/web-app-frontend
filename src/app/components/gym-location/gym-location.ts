@@ -9,7 +9,6 @@ import { CommonModule } from '@angular/common';
     RouterLink, CommonModule
   ],
   templateUrl: './gym-location.html',
-  styleUrl: './gym-location.css'
 })
 export class GymLocation implements OnInit {
   @Input() gymLocation!: GymlocationInfo;

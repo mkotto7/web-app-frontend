@@ -2,10 +2,9 @@
 @import "tailwindcss";
 
 body {
-  margin: 0;
   font-family: Arial, serif;
   /* Margin bottom by footer height */
-  margin-bottom: 60px;
+  margin: 0 0 0;
 }
 html::-webkit-scrollbar {
   display: none;

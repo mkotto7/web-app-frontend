@@ -1,5 +1,5 @@
-
-<section class="results">
+<section class="grid gap-[14px] mt-[50px] px-[10px] justify-around
+  grid-cols-[repeat(auto-fill,minmax(400px,400px))]">
   @for (gymLocation of gymLocations; track $index) {
   <app-gym-location [gymLocation]="gymLocation"></app-gym-location>
   }

@@ -1,11 +1,24 @@
-<section class="listing">
-  <p class="listing-heading" [routerLink]="['/gymDetails', gymLocation.id]">
-    {{ gymLocation.location }}
-  </p>
-  <p class="listing-rating">{{ gymLocation.rating }}</p>
-  <div class="gym-image">
+<section
+  class="listing bg-white rounded-lg shadow-md overflow-hidden flex flex-col md:flex-row items-center p-4 hover:shadow-lg transition-shadow mb-4"
+>
+  <div class="gym-image w-full md:w-32 flex-shrink-0 mb-4 md:mb-0 md:mr-4">
     <img
       [src]="gymImageUrl"
+      alt="Gym Image"
+      class="w-full h-24 md:h-32 object-cover rounded-lg"
     />
+  </div>
+
+  <div class="flex-1 flex flex-col justify-between">
+    <p
+      class="listing-heading text-lg font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer transition-colors"
+      [routerLink]="['/gymDetails', gymLocation.id]"
+    >
+      {{ gymLocation.location }}
+    </p>
+
+    <p class="listing-rating text-gray-500 mt-2">
+      Rating: {{ gymLocation.rating }}
+    </p>
   </div>
 </section>
