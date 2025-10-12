@@ -8,7 +8,6 @@ import {UserService} from '../../services/user-service';
   standalone: true,
   imports: [UserDetails],
   templateUrl: 'user-profile-view.html',
-  styleUrl: './user-profile-view.css'
 })
 export class UserProfileView implements OnInit {
   private userService = inject(UserService);

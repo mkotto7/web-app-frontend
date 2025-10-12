@@ -7,7 +7,6 @@ import {TrainerDetailsInfo} from '../../interfaces/trainer-details-interface'
   selector: 'app-trainer-view',
   imports: [TrainerDetails],
   templateUrl: './trainer-view.html',
-  styleUrl: './trainer-view.css'
 })
 export class TrainerView {
   trainerDetailsList: TrainerDetailsInfo[] = [];
