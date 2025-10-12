@@ -12,7 +12,6 @@ import { AuthService } from '../../services/auth.service';
     NgClass
   ],
   templateUrl: './register.html',
-  styleUrl: './register.css'
 })
 export class Register implements OnInit {
 

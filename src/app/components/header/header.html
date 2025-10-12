@@ -1,14 +1,49 @@
-<div id="container">
-  <a id="logo" routerLink="/"> logo</a>
-  <div id="links">
-    <div class="link" [routerLink]="['/']">Gyms</div>
-    <div class="link" [routerLink]="['/trainers']">Trainers</div>
-    <div class="link" routerLink="Membership">Membership</div>
-<!--    ADD ROUTE GUARD HERE SO YOU COULDN'T JUST URL/LOGIN OR URL/PROFILE-->
+<div
+  id="container"
+  class="flex justify-between items-center px-6 py-3 bg-white shadow-md sticky top-0 z-50"
+>
+  <a
+    id="logo"
+    [routerLink]="['/']"
+    class="text-2xl font-bold text-indigo-500 hover:text-indigo-700 transition-colors"
+  >
+    MuscleGym
+  </a>
+
+  <div id="pages" class="hidden md:flex space-x-6">
+    <div
+      class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
+      [routerLink]="['/']"
+    >
+      Gyms
+    </div>
+    <div
+      class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
+      [routerLink]="['/trainers']"
+    >
+      Trainers
+    </div>
+    <div
+      class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
+      routerLink="Membership"
+    >
+      Membership
+    </div>
+
     @if (!auth.isLoggedIn) {
-      <div class="link" [routerLink]="['/login']">Login</div>
+      <div
+        class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
+        [routerLink]="['/login']"
+      >
+        Login
+      </div>
     } @else {
-      <div class="link" [routerLink]="['/profile']">Profile</div>
+      <div
+        class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
+        [routerLink]="['/profile']"
+      >
+        Profile
+      </div>
     }
   </div>
 </div>

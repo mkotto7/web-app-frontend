@@ -11,7 +11,6 @@ import { CommonModule } from '@angular/common';
     CommonModule
   ],
   templateUrl: './login-view.html',
-  styleUrl: './login-view.css'
 })
 export class LoginView {
   credentials = {
