@@ -1,7 +1,33 @@
-<section class="profile-container">
-  @if (user) {
-    <app-user-details [userDetails]="user!" />
+<div class="max-w-md mx-auto bg-white shadow-lg rounded-xl p-6 mt-8">
+  <h2 class="text-2xl font-semibold text-gray-800 border-b pb-3 mb-4">
+    Profile Details
+  </h2>
+
+  @if (userDetails(); as user) {
+    <div class="space-y-3">
+      <p class="text-gray-700">
+        <span class="font-medium">Username:</span> {{ user.username }}
+      </p>
+
+      <p class="text-gray-700">
+        <span class="font-medium">Email:</span> {{ user.email }}
+      </p>
+
+      <p class="text-gray-700">
+        <span class="font-medium">Membership Level:</span> {{ user.membership }}
+      </p>
+    </div>
   } @else {
-    <p>Something went wrong.</p>
+    <p class="text-gray-500">Loading user details...</p>
   }
-</section>
+
+
+  <div class="flex justify-end mt-6 space-x-3">
+    <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all">
+      Edit
+    </button>
+    <button class="bg-gray-400 text-white px-4 py-2 rounded-lg hover:bg-gray-500 transition-all" (click)="logout()">
+      Logout
+    </button>
+  </div>
+</div>
