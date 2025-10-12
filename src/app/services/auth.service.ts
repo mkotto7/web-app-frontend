@@ -5,6 +5,7 @@ import {Injectable} from '@angular/core';
 @Injectable({ providedIn: 'root' })
 export class AuthService {
   private authUrl = '/api/public';
+  isLoggedIn = false
 
   constructor(private http: HttpClient) {}
 
@@ -15,6 +16,7 @@ export class AuthService {
   }
   setToken(token: string) {
     localStorage.setItem('token', token);
+    this.isLoggedIn = true
   }
 
   getToken(): string | null {
@@ -23,5 +25,8 @@ export class AuthService {
 
   logout() {
     localStorage.removeItem('token');
+  }
+  register(data: { username: string; email: string; password: string }): Observable<any> {
+    return this.http.post<any>(`${this.authUrl}/users`, data);
   }
 }
