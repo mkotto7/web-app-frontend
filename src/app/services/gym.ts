@@ -18,8 +18,9 @@ export class GymService {
   getGymLocation(id: number): Observable<GymlocationInfo> {
     return this.http.get<GymlocationInfo>(`${this.url}/${id}`);
   }
-  getGymImage(id: number): Observable<Blob> {
-    return this.http.get(`${this.url}/${id}/image`, {
+
+  getGymImage(filename: string | undefined): Observable<Blob> {
+    return this.http.get(`${this.url}/images/${filename}`, {
       responseType: 'blob'
     });
   }

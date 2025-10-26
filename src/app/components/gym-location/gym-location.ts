@@ -1,4 +1,4 @@
-import {Component, inject, Input, input, OnInit} from '@angular/core';
+import {Component, inject, Input, OnInit} from '@angular/core';
 import {GymlocationInfo} from '../../interfaces/gymlocation';
 import {RouterLink} from '@angular/router';
 import {GymService} from '../../services/gym';
@@ -17,7 +17,7 @@ export class GymLocation implements OnInit {
 
   ngOnInit() {
     if (this.gymLocation) {
-      this.gymService.getGymImage(this.gymLocation.id).subscribe({
+      this.gymService.getGymImage(this.gymLocation.gymImageUrl).subscribe({
         next: (blob) => {
           this.gymImageUrl = URL.createObjectURL(blob);
         },
