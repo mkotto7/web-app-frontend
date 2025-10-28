@@ -5,6 +5,7 @@ import { TrainerView } from './components/trainer-view/trainer-view';
 import {UserProfileView} from './components/user-profile-view/user-profile-view';
 import {LoginView} from './components/login-view/login-view';
 import {Register} from './components/register/register';
+import {MembershipView} from './components/membership-view/membership-view';
 
 
 const routeConfig: Routes = [
@@ -37,6 +38,11 @@ const routeConfig: Routes = [
     path: 'register',
     component: Register,
     title: 'register'
+  },
+  {
+    path: 'membership',
+    component: MembershipView,
+    title: 'membership'
   }
 ];
 export default routeConfig;
