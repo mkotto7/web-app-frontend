@@ -13,13 +13,36 @@ export class GymDetails implements OnInit {
   private gymService = inject(GymService);
 
   gymLocation?: GymlocationInfo;
+  gymImageUrl?: string;
 
   ngOnInit() {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
-    this.gymService.getGymLocation(id).subscribe({
-      next: (gym) => (this.gymLocation = gym),
-      error: (err) => console.error('Failed to load gym:', err),
-    });
+    const navState = history.state;
+    if (navState?.gymLocation) {
+      this.gymLocation = navState.gymLocation;
+      this.gymImageUrl = navState.gymImageUrl;
+    } else {
+      const id = Number(this.route.snapshot.paramMap.get('id'));
+      this.gymService.getGymLocation(id).subscribe({
+        next: (gym) => {
+          this.gymLocation = gym;
+          if (gym.gymImageUrl) {
+            this.gymService.getGymImage(gym.gymImageUrl).subscribe({
+              next: (blob) => (this.gymImageUrl = URL.createObjectURL(blob)),
+              error: (err) => console.error('Failed to load image', err),
+            });
+          }
+        },
+        error: (err) => console.error('Failed to load gym:', err),
+      });
+    }
+  }
+
+  joinGym(): void {
+    if (!this.gymLocation) return;
+    this.gymService.joinGym(this.gymLocation.id).subscribe({
+      next: () => alert("success"), error: err => console.error("fail")
+    })
   }
 }
+
 

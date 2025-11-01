@@ -12,7 +12,7 @@
   <div class="flex-1 flex flex-col justify-between">
     <p
       class="listing-heading text-lg font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer transition-colors"
-      [routerLink]="['/gymDetails', gymLocation.id]"
+      (click)="goToDetails()"
     >
       {{ gymLocation.location }}
     </p>
