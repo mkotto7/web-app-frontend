@@ -29,3 +29,92 @@
     </button>
   </div>
 </section>
+
+<div class="max-w-3xl mx-auto">
+
+  <section class="bg-white rounded-2xl shadow-md p-6 mb-6">
+    <h3 class="text-xl font-semibold text-gray-800 mb-4">Leave a Review</h3>
+
+    <form [formGroup]="reviewForm" (ngSubmit)="submitReview()">
+      <div class="mb-4">
+        <label for="rating" class="block text-sm font-medium text-gray-700 mb-1">
+          Rating (1-5)
+        </label>
+        <input
+          id="rating"
+          type="number"
+          formControlName="rating"
+          min="1"
+          max="5"
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+        />
+        <div
+          *ngIf="reviewForm.get('rating')?.invalid && reviewForm.get('rating')?.touched"
+          class="text-red-600 text-sm mt-1"
+        >
+          Please provide a rating between 1 and 5.
+        </div>
+      </div>
+
+      <div class="mb-4">
+        <label for="comment" class="block text-sm font-medium text-gray-700 mb-1">
+          Comment
+        </label>
+        <textarea
+          id="comment"
+          rows="4"
+          formControlName="comment"
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+        ></textarea>
+        <div
+          *ngIf="reviewForm.get('comment')?.invalid && reviewForm.get('comment')?.touched"
+          class="text-red-600 text-sm mt-1"
+        >
+          Comment must be at least 10 characters long.
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        [disabled]="reviewForm.invalid"
+        class="w-full bg-indigo-600 text-white px-6 py-2.5 rounded-lg font-semibold shadow-sm hover:bg-indigo-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2
+               disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        Submit Review
+      </button>
+    </form>
+  </section>
+
+  <section class="bg-white rounded-2xl shadow-md p-6">
+    <h3 class="text-xl font-semibold text-gray-800 mb-4">
+      Reviews ({{ reviews.length }})
+    </h3>
+
+    <div *ngIf="reviews.length === 0; else reviewList" class="text-gray-500">
+      Be the first to leave a review!
+    </div>
+
+    <ng-template #reviewList>
+      <div class="space-y-6">
+        <div
+          *ngFor="let review of reviews"
+          class="border-b border-gray-200 pb-4 last:border-b-0"
+        >
+          <div class="flex items-center justify-between mb-1">
+            <span class="font-semibold text-gray-800">{{ review.username }}</span>
+            <span class="text-sm text-gray-500">
+              {{ review.createdAt | date: 'mediumDate' }}
+            </span>
+          </div>
+          <p class="text-gray-600 mb-2">
+            <span class="text-yellow-500 font-bold">
+              {{ '★'.repeat(review.rating) }}{{ '☆'.repeat(5 - review.rating) }}
+            </span>
+          </p>
+          <p class="text-gray-700">{{ review.comment }}</p>
+        </div>
+      </div>
+    </ng-template>
+
+  </section>
+</div>

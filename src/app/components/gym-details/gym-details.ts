@@ -2,24 +2,49 @@ import {Component, inject, input, OnInit} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import {GymlocationInfo} from '../../interfaces/gymlocation';
 import {GymService} from '../../services/gym';
-
+import { ReviewService } from '../../services/review';
+import {
+  FormBuilder,
+  FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { GymReviewResponseInfo, GymReviewRequestInfo } from '../../interfaces/gymreview';
+import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-gym-details',
   standalone: true,
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+  ],
   templateUrl: './gym-details.html',
 })
 export class GymDetails implements OnInit {
   private route = inject(ActivatedRoute);
   private gymService = inject(GymService);
+  private reviewService = inject(ReviewService);
+  private fb = inject(FormBuilder)
 
   gymLocation?: GymlocationInfo;
   gymImageUrl?: string;
+
+  reviews: GymReviewResponseInfo[] = [];
+  reviewForm: FormGroup;
+
+  constructor() {
+    this.reviewForm = this.fb.group({
+      rating: [null, [Validators.required, Validators.min(1), Validators.max(5)]],
+      comment: ['', [Validators.required, Validators.minLength(10)]],
+    });
+  }
 
   ngOnInit() {
     const navState = history.state;
     if (navState?.gymLocation) {
       this.gymLocation = navState.gymLocation;
       this.gymImageUrl = navState.gymImageUrl;
+      this.loadReviews();
     } else {
       const id = Number(this.route.snapshot.paramMap.get('id'));
       this.gymService.getGymLocation(id).subscribe({
@@ -43,6 +68,41 @@ export class GymDetails implements OnInit {
       next: () => alert("success"), error: err => console.error("fail")
     })
   }
+
+  loadReviews(): void {
+    if (!this.gymLocation) return;
+
+    this.reviewService.getGymReviewsById(this.gymLocation.id).subscribe({
+      next: (data) => {
+        this.reviews = data;
+      },
+      error: (err: any) => console.error('Failed to load reviews:', err),
+    });
+  }
+
+  submitReview(): void {
+    this.reviewForm.markAllAsTouched();
+
+    if (this.reviewForm.invalid || !this.gymLocation) {
+      return;
+    }
+
+    const reviewData: GymReviewRequestInfo = {
+      gymId: this.gymLocation.id,
+      rating: this.reviewForm.value.rating,
+      comment: this.reviewForm.value.comment,
+    };
+
+    this.reviewService.createGymReview(reviewData).subscribe({
+      next: () => {
+        alert('Review submitted successfully!');
+        this.reviewForm.reset();
+        this.loadReviews();
+      },
+      error: (err: any) => {
+        console.error('Failed to submit review:', err);
+        alert('Failed to submit review. Please try again.');
+      },
+    });
+  }
 }
-
-

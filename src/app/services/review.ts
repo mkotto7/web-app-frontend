@@ -1,0 +1,20 @@
+import { inject, Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { GymReviewRequestInfo, GymReviewResponseInfo } from '../interfaces/gymreview';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class ReviewService {
+  private http = inject(HttpClient);
+  private apiUrl = '/api/gyms';
+
+  getGymReviewsById(gymId: number): Observable<GymReviewResponseInfo[]> {
+    return this.http.get<GymReviewResponseInfo[]>(`${this.apiUrl}/${gymId}/reviews`);
+  }
+
+  createGymReview(reviewData: GymReviewRequestInfo): Observable<any> {
+    return this.http.post(`${this.apiUrl}/reviews`, reviewData);
+  }
+}
