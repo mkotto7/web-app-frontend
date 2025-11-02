@@ -25,5 +25,9 @@ export class GymService {
     });
   }
 
+  joinGym(id: number): Observable<void> {
+    return this.http.post<void>(`${this.url}/${id}`, null);
+  }
+
 
 }
