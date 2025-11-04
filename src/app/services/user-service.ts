@@ -7,14 +7,16 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root'
 })
 export class UserService {
-  private http = inject(HttpClient)
-  private url = '/api/users';
+  private readonly http = inject(HttpClient)
+  private readonly url = '/api/users';
 
 
   getUser(): Observable<UserInfo> {
     return this.http.get<UserInfo>(`${this.url}/me`);
-
   }
 
+  getUserImage(filename: string): Observable<Blob> {
+    return this.http.get(`${this.url}/images/${filename}`, { responseType: 'blob' });
+  }
 
 }

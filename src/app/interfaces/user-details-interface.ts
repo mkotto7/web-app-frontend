@@ -4,4 +4,5 @@ export interface UserInfo {
   email: string;
   membership: number;
   isTrainer: boolean;
+  userImageUrl?: string;
 }

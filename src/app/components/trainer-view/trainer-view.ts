@@ -19,7 +19,5 @@ export class TrainerView {
       },
       error: (err) => console.error('Error loading trainers:', err)
     });
-
-
     }
 }

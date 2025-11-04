@@ -1,12 +1,20 @@
 <section
-  class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow mb-4 flex flex-col md:flex-row items-center justify-between"
+  class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition-shadow mb-4 flex flex-col md:flex-row items-center"
 >
-  <div class="flex-1">
+  <div class="w-32 h-32 flex-shrink-0 overflow-hidden rounded-lg border border-gray-200 mb-4 md:mb-0 md:mr-6">
+    <img
+      src="{{this.imageUrl}}"
+      alt="Trainer avatar"
+      class="object-cover w-full h-full"
+    />
+  </div>
+
+  <div class="flex-1 text-center md:text-left">
     <p class="text-lg font-semibold text-indigo-600">
-      {{ this.trainerDetails().specialty }}
+      {{ trainerDetails.specialty }}
     </p>
     <p class="text-gray-500 mt-1">
-      Rating: {{ this.trainerDetails().rating }}
+      Rating: {{ trainerDetails.rating }}
     </p>
   </div>
 </section>
