@@ -1,4 +1,5 @@
 export interface TrainerDetailsInfo {
-  specialty: String,
-  rating: Number
+  specialty: string,
+  rating: number,
+  userImageUrl?: string
 }
