@@ -2,6 +2,7 @@ import {Component, inject, OnInit} from '@angular/core';
 import { AuthService } from '../../services/auth.service'
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import { CommonModule } from '@angular/common';
+import { Router} from '@angular/router';
 
 @Component({
   selector: 'app-login-view',
@@ -19,6 +20,7 @@ export class LoginView implements OnInit {
   submitted: boolean = false;
   loginSuccessful: boolean = false;
   loginFailed: boolean = false;
+  private readonly router: Router = inject(Router);
   private readonly authService = inject(AuthService);
 
   constructor(private readonly formBuilder: FormBuilder) {}
@@ -47,6 +49,10 @@ export class LoginView implements OnInit {
         console.log('Login successful! Token:', token);
         console.log(sessionStorage.getItem('token'));
         this.loginSuccessful = true;
+
+        setTimeout(() => {
+          void this.router.navigate(['/'])
+        }, 1500)
       },
       error: (err) => {
         console.error('Login failed:', err);
