@@ -11,8 +11,4 @@ import {AuthService} from '../../services/auth.service';
 })
 export class Header {
   auth = inject(AuthService);
-  isMenuOpen = false;
-  toggleMenu() {
-    this.isMenuOpen = !this.isMenuOpen;
-  }
 }
