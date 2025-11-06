@@ -2,6 +2,7 @@ import { Component, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CommonModule, NgClass } from '@angular/common';
 import { AuthService } from '../../services/auth.service';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-register',
@@ -21,6 +22,7 @@ export class Register implements OnInit {
   registrationFailed : boolean = false;
   selectedFile: File | null = null;
   previewUrl: string | null = null;
+  private readonly router: Router = inject(Router);
   private readonly authService: AuthService = inject(AuthService);
 
   constructor(private readonly formBuilder: FormBuilder) {}
@@ -59,6 +61,9 @@ export class Register implements OnInit {
       next: (res) => {
         console.log('Registration successful', res);
         this.registrationSuccessful = true;
+        setTimeout(() => {
+          void this.router.navigate(['/login'])
+        }, 1200)
       },
       error: (err) => {
         console.error('Registration failed', err);

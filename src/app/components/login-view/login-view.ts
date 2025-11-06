@@ -52,7 +52,7 @@ export class LoginView implements OnInit {
 
         setTimeout(() => {
           void this.router.navigate(['/'])
-        }, 1500)
+        }, 1200)
       },
       error: (err) => {
         console.error('Login failed:', err);
