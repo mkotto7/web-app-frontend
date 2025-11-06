@@ -18,6 +18,7 @@ export class Register implements OnInit {
   registerForm!: FormGroup;
   submitted: boolean = false;
   registrationSuccessful: boolean = false;
+  registrationFailed : boolean = false;
   selectedFile: File | null = null;
   previewUrl: string | null = null;
   private readonly authService: AuthService = inject(AuthService);
@@ -57,13 +58,11 @@ export class Register implements OnInit {
     this.authService.register(formData).subscribe({
       next: (res) => {
         console.log('Registration successful', res);
-        alert('User registered successfully!');
         this.registrationSuccessful = true;
       },
       error: (err) => {
         console.error('Registration failed', err);
-        alert('Registration failed. Please try again.');
-        this.registrationSuccessful = false;
+        this.registrationFailed = true;
       }
     });
   }
@@ -73,6 +72,7 @@ export class Register implements OnInit {
     this.selectedFile = null;
     this.previewUrl = null;
     this.registrationSuccessful = false;
+    this.registrationFailed = false;
     this.registerForm.reset();
   }
 
