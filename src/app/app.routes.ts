@@ -1,11 +1,13 @@
 import {GymView} from './components/gym-view/gym-view';
 import {Routes} from '@angular/router';
 import {GymDetails} from './components/gym-details/gym-details';
-import { TrainerView } from './components/trainer-view/trainer-view';
+import {TrainerView} from './components/trainer-view/trainer-view';
 import {UserProfileView} from './components/user-profile-view/user-profile-view';
 import {LoginView} from './components/login-view/login-view';
 import {Register} from './components/register/register';
 import {MembershipView} from './components/membership-view/membership-view';
+import {TrainerProfile} from './components/trainer-profile/trainer-profile';
+import {roleGuard} from './guards/role-guard';
 
 
 const routeConfig: Routes = [
@@ -27,7 +29,11 @@ const routeConfig: Routes = [
   {
     path: 'profile',
     component: UserProfileView,
-    title: 'Profile'
+    title: 'Profile',
+    data: {
+      roles: ['ROLE_USER']
+    },
+    canActivate: [roleGuard]
   },
   {
     path: 'login',
@@ -43,6 +49,15 @@ const routeConfig: Routes = [
     path: 'membership',
     component: MembershipView,
     title: 'membership'
+  },
+  {
+    path: 'trainer',
+    component: TrainerProfile,
+    title: 'trainerProfile',
+    data: {
+      roles: ['ROLE_TRAINER'],
+    },
+    canActivate: [roleGuard]
   }
 ];
 export default routeConfig;
