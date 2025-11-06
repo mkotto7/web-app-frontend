@@ -1,6 +1,6 @@
-import { Component, inject } from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import { AuthService } from '../../services/auth.service'
-import { FormsModule } from '@angular/forms';
+import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
 @Component({
@@ -8,27 +8,56 @@ import { CommonModule } from '@angular/common';
   standalone: true,
   imports: [
     FormsModule,
-    CommonModule
+    CommonModule,
+    ReactiveFormsModule
   ],
   templateUrl: './login-view.html',
 })
-export class LoginView {
-  credentials = {
-    username: '',
-    password: ''
-  };
-  private authService = inject(AuthService);
+export class LoginView implements OnInit {
 
-  login(): void {
-    this.authService.login(this.credentials).subscribe({
+  loginForm!: FormGroup;
+  submitted: boolean = false;
+  loginSuccessful: boolean = false;
+  loginFailed: boolean = false;
+  private readonly authService = inject(AuthService);
+
+  constructor(private readonly formBuilder: FormBuilder) {}
+
+  ngOnInit() {
+    this.loginForm = this.formBuilder.group({
+      username: ['', Validators.required],
+      password: ['', Validators.required],
+    });
+  }
+
+  get f() {
+    return this.loginForm.controls;
+  }
+
+  onSubmit() {
+    this.submitted = true;
+
+    if (this.loginForm.invalid) {
+      return;
+    }
+
+    this.authService.login(this.loginForm.value).subscribe({
       next: (token) => {
         this.authService.setToken(token);
         console.log('Login successful! Token:', token);
         console.log(sessionStorage.getItem('token'));
+        this.loginSuccessful = true;
       },
       error: (err) => {
         console.error('Login failed:', err);
+        this.loginFailed = true;
       }
     });
+  }
+
+  onReset() {
+    this.submitted = false;
+    this.loginFailed = false;
+    this.loginSuccessful = false;
   }
 }
