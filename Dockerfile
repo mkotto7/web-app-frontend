@@ -1,11 +1,11 @@
 FROM node:latest as build-stage
 WORKDIR /app
 COPY package*.json ./
-run npm ci
-copy ..
-run npm run build
+RUN npm ci
+COPY . .
+RUN npm run build
 
-from nginx:alpine
-copy --from=build-stage /app/dist /usr/share/nginx/html
-expose 80
+FROM nginx:alpine
+COPY --from=build-stage /app/dist /usr/share/nginx/html
+EXPOSE 80
 CMD["NGINX", "-g", "daemon off;"]
