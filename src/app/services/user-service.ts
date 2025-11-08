@@ -19,4 +19,7 @@ export class UserService {
     return this.http.get(`${this.url}/images/${filename}`, { responseType: 'blob' });
   }
 
+  updateUser(data: FormData): Observable<any> {
+    return this.http.put<any>(`${this.url}/me`, data);
+  }
 }
