@@ -9,6 +9,7 @@ import {Observable} from 'rxjs';
 export class TrainerService {
   private url = '/api/trainers'
   private http = inject(HttpClient)
+  private bookingUrl = 'api/booking'
 
   getAllTrainers(): Observable<TrainerDetailsInfo[]> {
     return this.http.get<TrainerDetailsInfo[]>(`${this.url}`)

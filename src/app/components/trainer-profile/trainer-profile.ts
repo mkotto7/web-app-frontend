@@ -1,11 +1,85 @@
-import { Component } from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
+import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
+import {BookingCreateData, BookingResponseData} from '../../interfaces/booking';
+import {UserService} from '../../services/user-service';
+import {UserInfo} from '../../interfaces/user-details-interface';
+import {AuthService} from '../../services/auth.service';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-trainer-profile',
-  imports: [],
+  imports: [
+    ReactiveFormsModule,
+  ],
   templateUrl: './trainer-profile.html',
   styleUrl: './trainer-profile.css'
 })
-export class TrainerProfile {
+export class TrainerProfile implements  OnInit{
+  private readonly userService = inject(UserService)
+  private readonly authService = inject(AuthService);
+  private readonly router = inject(Router);
+  createBooking = new FormGroup({
+      date: new FormControl(new Date()), type: new FormControl('', Validators.required)
+    }
+  )
+  bookings: BookingResponseData[] = []
+  userInfo?: UserInfo;
+  imageUrl?: string;
+
+
+  ngOnInit(): void {
+    console.log('TrainerProfile initialized');
+    this.loadBookings();
+    this.userService.getUser().subscribe({
+      next: user => {
+        this.userInfo = user;
+        if (user.userImageUrl) {
+          this.userService.getUserImage(user.userImageUrl).subscribe({
+            next: blob => {
+              this.imageUrl = URL.createObjectURL(blob);
+              console.log("imageurl after if: ", this.imageUrl);
+            },
+            error: err => console.log("Failed to retrieve user image", err)
+          })
+        }
+      },
+      error: err => console.error('Error loading user', err)
+    });
+  }
+
+  logout(): void {
+    this.authService.logout();
+    this.authService.isLoggedIn = false;
+    this.router.navigate(['/login']);
+  }
+
+  onSubmit(): void {
+    const bookingData: BookingCreateData = {
+      date: this.createBooking.value?.date!,
+      type: this.createBooking.value?.type!
+    }
+    this.userService.createNewBooking(bookingData).subscribe({
+      next: () => {
+        alert("Successful");
+        this.loadBookings();
+      },
+      error: (err: any) => {
+        alert('failed')
+      },
+    });
+  }
+
+  loadBookings(): void {
+    this.userService.getBookings().subscribe({
+      next: (data) => {
+        console.log('Fetched bookings:', data);
+        this.bookings = data
+      },
+      error: (err) => {
+        console.error('failed to load', err)
+      }
+    });
+  }
 
 }
+

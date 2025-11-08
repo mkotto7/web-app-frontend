@@ -2,6 +2,7 @@ import {inject, Injectable} from '@angular/core';
 import {UserInfo} from '../interfaces/user-details-interface';
 import {Observable} from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import {BookingCreateData, BookingResponseData} from '../interfaces/booking';
 
 @Injectable({
   providedIn: 'root'
@@ -17,6 +18,17 @@ export class UserService {
 
   getUserImage(filename: string): Observable<Blob> {
     return this.http.get(`${this.url}/images/${filename}`, { responseType: 'blob' });
+  }
+  createNewBooking(bookingData: BookingCreateData): Observable<any> {
+    return this.http.post(`api/booking`, bookingData )
+  }
+
+  getBookings(trainerId?: number, type?: string): Observable<BookingResponseData[]> {
+    const params: Record<string, any> = {};
+    if (trainerId !== undefined) params['trainerId'] = trainerId;
+    if (type) params['type'] = type;
+
+    return this.http.get<BookingResponseData[]>('/api/booking', { params });
   }
 
 }

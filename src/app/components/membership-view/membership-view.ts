@@ -20,7 +20,7 @@ export class MembershipView {
       tier: tierName,
     };
 
-    this.http.put('/api/users/membership', payload).subscribe({
+    this.http.put('/api/users/me/membership', payload).subscribe({
       next: () => alert('Subscribed!'),
       error: () => alert('Something went wrong'),
     });
