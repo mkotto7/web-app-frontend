@@ -1,0 +1,7 @@
+services:
+  frontend:
+    image: maotto2/iti0302-frontend:latest
+    container_name: iti0302-frontend
+    ports:
+      - "3000:80"
+    restart: unless-stopped
