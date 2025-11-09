@@ -31,4 +31,7 @@ export class UserService {
     return this.http.get<BookingResponseData[]>('/api/booking', { params });
   }
 
+  updateUser(data: FormData): Observable<any> {
+    return this.http.put<any>(`${this.url}/me`, data);
+  }
 }
