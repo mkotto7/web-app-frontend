@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router } from '@angular/router';
 import { UserInfo } from '../../interfaces/user-details-interface';
 import { UserService } from '../../services/user-service';
 import { AuthService } from '../../services/auth.service';
@@ -10,7 +10,6 @@ import { UserProfileEditView } from './user-profile-edit-view/user-profile-edit-
   selector: 'app-user-profile-view',
   standalone: true,
   imports: [
-    RouterLink,
     CommonModule,
     UserProfileEditView,
   ],

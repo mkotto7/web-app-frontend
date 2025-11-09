@@ -6,7 +6,7 @@ import {UserProfileView} from './components/user-profile-view/user-profile-view'
 import {LoginView} from './components/login-view/login-view';
 import {Register} from './components/register/register';
 import {MembershipView} from './components/membership-view/membership-view';
-import {UserProfileEditView} from './components/user-profile-edit-view/user-profile-edit-view';
+import {UserProfileEditView} from './components/user-profile-view/user-profile-edit-view/user-profile-edit-view';
 import {TrainerProfile} from './components/trainer-profile/trainer-profile';
 import {roleGuard} from './guards/role-guard';
 
