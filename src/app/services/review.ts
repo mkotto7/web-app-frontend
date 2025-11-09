@@ -17,4 +17,6 @@ export class ReviewService {
   createGymReview(reviewData: GymReviewRequestInfo): Observable<any> {
     return this.http.post(`${this.apiUrl}/reviews`, reviewData);
   }
+
+
 }

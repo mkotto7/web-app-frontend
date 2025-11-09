@@ -1,12 +1,12 @@
 import {Component, inject, Input, OnInit} from '@angular/core';
 import {GymlocationInfo} from '../../interfaces/gymlocation';
-import {Router, RouterLink} from '@angular/router';
+import {Router} from '@angular/router';
 import {GymService} from '../../services/gym';
 import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-gym-location',
   imports: [
-    RouterLink, CommonModule
+     CommonModule
   ],
   templateUrl: './gym-location.html',
 })

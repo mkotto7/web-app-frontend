@@ -47,12 +47,22 @@
         </div>
       </div>
     } @else {
+      @if (!auth.isTrainer) {
       <div
         class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
         [routerLink]="['/profile']"
       >
         Profile
       </div>
+    }
+      @else {
+        <div
+          class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
+          [routerLink]="['/trainer']"
+        >
+          Trainer Profile
+        </div>
+      }
     }
   </div>
 </div>
