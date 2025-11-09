@@ -28,7 +28,8 @@
 
 
   <div class="flex justify-end mt-6 space-x-3">
-    <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all">
+    <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all"
+            [routerLink]="['/user-profile-edit']">
       Edit
     </button>
     <button class="bg-gray-400 text-white px-4 py-2 rounded-lg hover:bg-gray-500 transition-all" (click)="logout()">
