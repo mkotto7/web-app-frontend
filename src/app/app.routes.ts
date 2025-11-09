@@ -54,10 +54,5 @@ const routeConfig: Routes = [
     component: MembershipView,
     title: 'membership'
   },
-  {
-    path: 'user-profile-edit',
-    component: UserProfileEditView,
-    title: 'user-profile-edit'
-  },
 ];
 export default routeConfig;
