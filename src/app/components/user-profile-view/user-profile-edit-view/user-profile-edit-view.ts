@@ -8,10 +8,10 @@ import {
   ValidationErrors,
 } from '@angular/forms';
 import { CommonModule, NgClass } from '@angular/common';
-import { UserService } from '../../services/user-service';
+import { UserService } from '../../../services/user-service';
 import { Router, RouterLink } from '@angular/router';
-import { UserInfo } from '../../interfaces/user-details-interface';
-import { AuthService } from '../../services/auth.service';
+import { UserInfo } from '../../../interfaces/user-details-interface';
+import { AuthService } from '../../../services/auth.service';
 
 export function passwordMatchValidator(
   control: AbstractControl
