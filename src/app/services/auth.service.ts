@@ -6,13 +6,12 @@ import {JwtPayload} from '../interfaces/jwt-payload';
 
 @Injectable({providedIn: 'root'})
 export class AuthService {
-  private authUrl = '/api/public';
+  private readonly authUrl = '/api/public';
   isLoggedIn = false
   private tokenKey = 'token';
   isTrainer = false;
 
-  constructor(private http: HttpClient) {
-  }
+  constructor(private readonly http: HttpClient) {}
 
   login(credentials: { username: string; password: string }): Observable<string> {
     return this.http.post<{ token: string }>(`${this.authUrl}/login`, credentials).pipe(
@@ -53,8 +52,7 @@ export class AuthService {
   logout() {
     localStorage.removeItem('token');
   }
-
-  register(data: { username: string; email: string; password: string }): Observable<any> {
+  register(data: FormData): Observable<any> {
     return this.http.post<any>(`${this.authUrl}/users`, data);
   }
 }
