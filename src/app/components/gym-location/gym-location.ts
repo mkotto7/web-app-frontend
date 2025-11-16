@@ -12,9 +12,9 @@ import { CommonModule } from '@angular/common';
 })
 export class GymLocation implements OnInit {
   @Input() gymLocation!: GymlocationInfo;
-  private gymService = inject(GymService);
+  private readonly gymService = inject(GymService);
   gymImageUrl?: string;
-  private router = inject(Router);
+  private readonly router = inject(Router);
 
   ngOnInit() {
     if (this.gymLocation) {

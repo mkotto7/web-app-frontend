@@ -3,7 +3,7 @@
 >
   <div class="w-32 h-32 flex-shrink-0 overflow-hidden rounded-lg border border-gray-200 mb-4 md:mb-0 md:mr-6">
     <img
-      src="{{this.imageUrl}}"
+      [src]="imageUrl"
       alt="Trainer avatar"
       class="object-cover w-full h-full"
     />
@@ -11,10 +11,13 @@
 
   <div class="flex-1 text-center md:text-left">
     <p class="text-lg font-semibold text-indigo-600">
-      {{ trainerDetails.specialty }}
+      {{ trainerDetails.username }}
     </p>
     <p class="text-gray-500 mt-1">
       Rating: {{ trainerDetails.rating }}
+    </p>
+    <p class="text-gray-500 mt-1">
+      Comment: {{ trainerDetails.specialty }}
     </p>
   </div>
 </section>
