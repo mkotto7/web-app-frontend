@@ -6,7 +6,7 @@ import {UserProfileView} from './components/user-profile-view/user-profile-view'
 import {LoginView} from './components/login-view/login-view';
 import {Register} from './components/register/register';
 import {MembershipView} from './components/membership-view/membership-view';
-import {UserProfileEditView} from './components/user-profile-edit-view/user-profile-edit-view';
+import {UserProfileEditView} from './components/user-profile-view/user-profile-edit-view/user-profile-edit-view';
 import {TrainerProfile} from './components/trainer-profile/trainer-profile';
 import {roleGuard} from './guards/role-guard';
 
@@ -45,6 +45,12 @@ const routeConfig: Routes = [
     title: 'Profile'
   },
   {
+    path: 'trainers',
+    component: TrainerView,
+    title: 'trainersView'
+  },
+
+  {
     path: 'register',
     component: Register,
     title: 'register'
@@ -53,11 +59,6 @@ const routeConfig: Routes = [
     path: 'membership',
     component: MembershipView,
     title: 'membership'
-  },
-  {
-    path: 'user-profile-edit',
-    component: UserProfileEditView,
-    title: 'user-profile-edit'
   },
 ];
 export default routeConfig;

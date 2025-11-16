@@ -64,7 +64,7 @@
             }"
           />
           @if (submitted && f['username'].errors) {
-            @if (f['username'].errors?.['required']) {
+            @if (f['username'].errors['required']) {
               <p class="text-red-500 text-sm mt-1">Username is required.</p>
             }
           }
@@ -83,10 +83,10 @@
             }"
           />
           @if (submitted && f['email'].errors) {
-            @if (f['email'].errors?.['required']) {
+            @if (f['email'].errors['required']) {
               <p class="text-red-500 text-sm mt-1">Email is required.</p>
             }
-            @if (f['email'].errors?.['email']) {
+            @if (f['email'].errors['email']) {
               <p class="text-red-500 text-sm mt-1">
                 Email must be a valid email address.
               </p>

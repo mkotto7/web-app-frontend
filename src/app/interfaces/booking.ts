@@ -10,4 +10,5 @@ export interface BookingResponseData{
   trainerName: string;
   date: string;
   type: string;
+
 }

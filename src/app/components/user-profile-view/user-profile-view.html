@@ -1,38 +1,62 @@
-<div class="max-w-md mx-auto bg-white shadow-lg rounded-xl p-6 mt-8">
-  <h2 class="text-2xl font-semibold text-gray-800 border-b pb-3 mb-4">
-    Profile Details
-  </h2>
-
-  @if (userInfo; as user) {
-    <div class="space-y-3">
-      <img
-        [src]="this.imageUrl"
-        alt="User avatar"
-        class="w-40 h-40 rounded-lg object-cover border"
-      />
-      <p class="text-gray-700">
-        <span class="font-medium">Username:</span> {{ user.username }}
-      </p>
-
-      <p class="text-gray-700">
-        <span class="font-medium">Email:</span> {{ user.email }}
-      </p>
-
-      <p class="text-gray-700">
-        <span class="font-medium">Membership Level:</span> {{ user.membership }}
-      </p>
-    </div>
+<div class="max-w-2xl mx-auto bg-white shadow-lg rounded-xl p-6 mt-8">
+  @if (isLoading()) {
+    <p class="text-gray-500 text-center py-10">Loading user details...</p>
   } @else {
-    <p class="text-gray-500">Loading user details...</p>
+    @if (isEditing()) {
+      <app-user-profile-edit-view
+      ></app-user-profile-edit-view>
+    } @else {
+      <h2 class="text-2xl font-semibold text-gray-800 border-b pb-3 mb-4">
+        Profile Details
+      </h2>
+
+      @if (userInfo(); as user) {
+        <div class="space-y-4">
+          @if (imageUrl()) {
+            <img
+              [src]="imageUrl()"
+              alt="User avatar"
+              class="w-40 h-40 rounded-full object-cover border-4 border-gray-100"
+            />
+          } @else {
+            <div
+              class="w-40 h-40 rounded-full bg-gray-200 flex items-center justify-center text-gray-500"
+            >
+              No Avatar
+            </div>
+          }
+
+          <p class="text-gray-700 text-lg">
+            <span class="font-medium text-gray-900">Username:</span>
+            {{ user.username }}
+          </p>
+
+          <p class="text-gray-700 text-lg">
+            <span class="font-medium text-gray-900">Email:</span>
+            {{ user.email }}
+          </p>
+
+          <p class="text-gray-700 text-lg">
+            <span class="font-medium text-gray-900">Membership Level:</span>
+            {{ user.membership }}
+          </p>
+        </div>
+
+        <div class="flex justify-end mt-6 space-x-3 border-t pt-4">
+          <button
+            (click)="onStartEditing()"
+            class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all"
+          >
+            Edit Profile
+          </button>
+          <button
+            (click)="logout()"
+            class="bg-gray-400 text-white px-4 py-2 rounded-lg hover:bg-gray-500 transition-all"
+          >
+            Logout
+          </button>
+        </div>
+      }
+    }
   }
-
-
-  <div class="flex justify-end mt-6 space-x-3">
-    <button class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-all">
-      Edit
-    </button>
-    <button class="bg-gray-400 text-white px-4 py-2 rounded-lg hover:bg-gray-500 transition-all" (click)="logout()">
-      Logout
-    </button>
-  </div>
 </div>
