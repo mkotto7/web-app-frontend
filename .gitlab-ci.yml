@@ -21,7 +21,7 @@ dockerize:
   services:
     - docker:dind
   variables:
-    Docker_TLS_CERTDIR: ""
+    DOCKER_TLS_CERTDIR: ""
   script:
     - |
       echo "DOCKER_REGISTRY: $DOCKER_REGISTRY"
