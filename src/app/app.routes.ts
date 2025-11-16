@@ -45,6 +45,12 @@ const routeConfig: Routes = [
     title: 'Profile'
   },
   {
+    path: 'trainers',
+    component: TrainerView,
+    title: 'trainersView'
+  },
+
+  {
     path: 'register',
     component: Register,
     title: 'register'
