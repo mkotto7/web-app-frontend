@@ -1,6 +1,34 @@
+<div class="flex justify-center mt-6">
+  <input
+    type="text"
+    class="border px-3 py-2 rounded w-[300px]"
+    placeholder="Search by name..."
+    [(ngModel)]="searchQuery"
+    (input)="onSearchChange()"
+  />
+</div>
 <section class="grid gap-[14px] mt-[50px] px-[10px] justify-around
-  grid-cols-[repeat(auto-fill,minmax(400px,400px))]">
-  @for (trainerDetails of trainerDetailsList; track $index) {
+  grid-cols-[repeat(auto-fill,minmax(600px,600px))]">
+  @for (trainerDetails of trainerDetailsList; track trainerDetails.trainerId) {
     <app-trainer-details [trainerDetails]="trainerDetails"></app-trainer-details>
   }
 </section>
+<div class="flex justify-center items-center gap-4 mt-6 pb-20">
+  <button
+    class="px-4 py-2 bg-gray-200 rounded disabled:opacity-50"
+    [disabled]="page === 0"
+    (click)="onPageChange(page - 1)"
+  >
+    Previous
+  </button>
+
+  <span>Page {{ page + 1 }} of {{ totalPages }}</span>
+
+  <button
+    class="px-4 py-2 bg-gray-200 rounded disabled:opacity-50"
+    [disabled]="page + 1 >= totalPages"
+    (click)="onPageChange(page + 1)"
+  >
+    Next
+  </button>
+</div>

@@ -20,7 +20,7 @@ export class UserService {
     return this.http.get(`${this.url}/images/${filename}`, { responseType: 'blob' });
   }
   createNewBooking(bookingData: BookingCreateData): Observable<any> {
-    return this.http.post(`api/booking`, bookingData )
+    return this.http.put(`api/booking`, bookingData )
   }
 
   getBookings(trainerId?: number, type?: string): Observable<BookingResponseData[]> {

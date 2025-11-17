@@ -1,4 +1,4 @@
-import {Component, inject, Input, OnInit} from '@angular/core';
+import {Component, inject, Input, OnChanges} from '@angular/core';
 import { TrainerDetailsInfo } from '../../interfaces/trainer-details-interface'
 import { UserService } from '../../services/user-service';
 
@@ -7,13 +7,14 @@ import { UserService } from '../../services/user-service';
   imports: [],
   templateUrl: './trainer-details.html',
 })
-export class TrainerDetails implements OnInit {
+export class TrainerDetails implements OnChanges {
   @Input() trainerDetails!: TrainerDetailsInfo;
   userService: UserService = inject(UserService);
   imageUrl?: string;
 
-  ngOnInit() {
-    if (this.trainerDetails.userImageUrl != null) {
+  ngOnChanges() {
+    console.log(this.trainerDetails)
+    if (this.trainerDetails) {
       this.userService.getUserImage(this.trainerDetails.userImageUrl).subscribe({
         next: (blob: Blob) => { this.imageUrl = URL.createObjectURL(blob) },
         error: (err) => console.error("Failed to load user image", err)

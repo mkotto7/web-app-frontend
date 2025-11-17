@@ -12,7 +12,6 @@ import {Router} from '@angular/router';
     ReactiveFormsModule,
   ],
   templateUrl: './trainer-profile.html',
-  styleUrl: './trainer-profile.css'
 })
 export class TrainerProfile implements  OnInit{
   private readonly userService = inject(UserService)
