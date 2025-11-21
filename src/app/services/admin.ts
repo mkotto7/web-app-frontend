@@ -1,92 +1,87 @@
 import { inject, Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
-
 import {
-    GymDto,
-    GymCreateDto,
-    GymUpdateDto,
-    TrainerCreateDto,
-    TrainerUpdateDto,
-    LoginResponseDto,
-    ReviewDto
+  GymCreateDto,
+  GymUpdateDto,
+  TrainerCreateDto,
+  TrainerUpdateDto,
+  LoginResponseDto,
+  AdminGymDto,
+  AdminTrainerDto,
+  AdminReviewDto,
+  AdminUserDto
 } from '../interfaces/admin';
 
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root'
 })
 export class AdminService {
-    private readonly http = inject(HttpClient);
-    private readonly baseUrl = '/api';
+  private readonly http = inject(HttpClient);
+  private readonly baseUrl = '/api';
 
-    login(credentials: any): Observable<LoginResponseDto> {
-        return this.http.post<LoginResponseDto>(`${this.baseUrl}/public/login`, credentials);
-    }
+  login(credentials: any): Observable<LoginResponseDto> {
+    return this.http.post<LoginResponseDto>(`${this.baseUrl}/public/login`, credentials);
+  }
 
-    getAllGyms(): Observable<GymDto[]> {
-        return this.http.get<GymDto[]>(`${this.baseUrl}/gyms`);
-    }
+  getAllAdminGyms(): Observable<AdminGymDto[]> {
+    return this.http.get<AdminGymDto[]>(`${this.baseUrl}/admin/gyms`);
+  }
 
-    createGym(data: GymCreateDto, file?: File): Observable<any> {
-        const formData = new FormData();
-        formData.append('location', data.location);
-        if (file) {
-            formData.append('file', file);
-        } else {
-            // if no file is present, relying on the backend to handle the DTO mapping correctly.
-        }
-        return this.http.post(`${this.baseUrl}/gyms`, formData);
+  createGym(data: GymCreateDto, file?: File): Observable<any> {
+    const formData = new FormData();
+    formData.append('location', data.location);
+    if (file) {
+      formData.append('file', file);
     }
+    return this.http.post(`${this.baseUrl}/gyms`, formData);
+  }
 
-    updateGym(id: number, data: GymUpdateDto): Observable<any> {
-        return this.http.put(`${this.baseUrl}/gyms/${id}`, data);
-    }
+  updateGym(id: number, data: GymUpdateDto): Observable<any> {
+    return this.http.put(`${this.baseUrl}/gyms/${id}`, data);
+  }
 
-    deleteGym(id: number): Observable<any> {
-        return this.http.delete(`${this.baseUrl}/gyms/${id}`);
-    }
+  deleteGym(id: number): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/gyms/${id}`);
+  }
 
-    getGymReviews(gymId: number): Observable<ReviewDto[]> {
-        return this.http.get<ReviewDto[]>(`${this.baseUrl}/gyms/${gymId}/reviews`);
-    }
+  getAllAdminTrainers(): Observable<AdminTrainerDto[]> {
+    return this.http.get<AdminTrainerDto[]>(`${this.baseUrl}/admin/trainers`);
+  }
 
-    deleteGymReview(id: number): Observable<any> {
-        return this.http.delete(`${this.baseUrl}/gyms/reviews/${id}`);
-    }
+  createTrainer(data: TrainerCreateDto): Observable<any> {
+    return this.http.post(`${this.baseUrl}/trainers`, data);
+  }
 
-    getAllTrainers(): Observable<any> {
-        return this.http.get<any>(`${this.baseUrl}/trainers`);
-    }
+  updateTrainer(id: number, data: TrainerUpdateDto): Observable<any> {
+    return this.http.put(`${this.baseUrl}/trainers/${id}`, data);
+  }
 
-    createTrainer(data: TrainerCreateDto): Observable<any> {
-        // POST /api/trainers takes TrainerCreateDto
-        return this.http.post(`${this.baseUrl}/trainers`, data);
-    }
+  deleteTrainer(id: number): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/trainers/${id}`);
+  }
 
-    updateTrainer(id: number, data: TrainerUpdateDto): Observable<any> {
-        // PUT /api/trainers/{id} takes TrainerUpdateDto
-        return this.http.put(`${this.baseUrl}/trainers/${id}`, data);
-    }
+  getAllAdminGymReviews(): Observable<AdminReviewDto[]> {
+    return this.http.get<AdminReviewDto[]>(`${this.baseUrl}/admin/gyms/reviews`);
+  }
 
-    deleteTrainer(id: number): Observable<any> {
-        // DELETE /api/trainers/{id}
-        return this.http.delete(`${this.baseUrl}/trainers/${id}`);
-    }
+  getAllAdminTrainerReviews(): Observable<AdminReviewDto[]> {
+    return this.http.get<AdminReviewDto[]>(`${this.baseUrl}/admin/trainers/reviews`);
+  }
 
-    // --- Trainer Review Controller ---
-    getTrainerReviews(trainerId: number): Observable<ReviewDto[]> {
-        // Endpoint is /api/trainers/{id}/reviews - we use this just to list reviews for deletion
-        return this.http.get<ReviewDto[]>(`${this.baseUrl}/trainers/${trainerId}/reviews`);
-    }
+  deleteGymReview(id: number): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/gyms/reviews/${id}`);
+  }
 
-    deleteTrainerReview(id: number): Observable<any> {
-        // DELETE /api/trainers/reviews/{id}
-        return this.http.delete(`${this.baseUrl}/trainers/reviews/${id}`);
-    }
+  deleteTrainerReview(id: number): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/trainers/reviews/${id}`);
+  }
 
-    // --- User Controller ---
-    deleteUser(id: number): Observable<any> {
-        // DELETE /api/users/{id}
-        return this.http.delete(`${this.baseUrl}/users/${id}`);
-    }
+  getAllAdminUsers(): Observable<AdminUserDto[]> {
+    return this.http.get<AdminUserDto[]>(`${this.baseUrl}/admin/users`);
+  }
+
+  deleteUser(id: number): Observable<any> {
+    return this.http.delete(`${this.baseUrl}/users/${id}`);
+  }
 }
