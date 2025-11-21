@@ -1,0 +1,157 @@
+<div class="min-h-screen bg-gray-100 p-6 font-sans">
+
+  <!-- Dashboard Section -->
+  <div class="max-w-7xl mx-auto">
+    <div class="flex justify-between items-center mb-8 bg-white p-4 rounded-xl shadow-md">
+      <h1 class="text-3xl font-bold text-gray-900">System Management Board (Trainer Access)</h1>
+      <button onclick="localStorage.removeItem('token'); window.location.href='/login';"
+              class="text-red-600 hover:text-red-800 font-medium px-4 py-2 rounded-lg border border-red-200">
+        Logout & Exit Admin
+      </button>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="flex space-x-1 bg-white p-1 rounded-xl shadow-md mb-6 overflow-x-auto">
+      <button (click)="setTab('gyms')"
+              [class]="activeTab === 'gyms' ? 'bg-blue-600 text-white shadow-lg' : 'text-gray-600 hover:bg-blue-50'"
+              class="flex-1 py-3 px-4 rounded-lg font-semibold transition-all text-center whitespace-nowrap">
+        Gyms
+      </button>
+      <button (click)="setTab('trainers')"
+              [class]="activeTab === 'trainers' ? 'bg-blue-600 text-white shadow-lg' : 'text-gray-600 hover:bg-blue-50'"
+              class="flex-1 py-3 px-4 rounded-lg font-semibold transition-all text-center whitespace-nowrap">
+        Trainers
+      </button>
+      <button (click)="setTab('reviews')"
+              [class]="activeTab === 'reviews' ? 'bg-blue-600 text-white shadow-lg' : 'text-gray-600 hover:bg-blue-50'"
+              class="flex-1 py-3 px-4 rounded-lg font-semibold transition-all text-center whitespace-nowrap">
+        Reviews
+      </button>
+      <button (click)="setTab('users')"
+              [class]="activeTab === 'users' ? 'bg-blue-600 text-white shadow-lg' : 'text-gray-600 hover:bg-blue-50'"
+              class="flex-1 py-3 px-4 rounded-lg font-semibold transition-all text-center whitespace-nowrap">
+        Users
+      </button>
+    </div>
+
+    <!-- Content Area -->
+    <div class="bg-white shadow-xl rounded-xl p-8 min-h-[500px]">
+
+      <!-- GYMS TAB -->
+      @if (activeTab === 'gyms') {
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+          <!-- 1. Create Gym Form -->
+          <div class="lg:col-span-1 bg-blue-50 p-6 rounded-xl h-fit border-l-4 border-blue-600">
+            <h3 class="font-bold text-xl mb-4 text-blue-800">Create New Gym</h3>
+            <form [formGroup]="createGymForm" (ngSubmit)="onCreateGym()" class="space-y-4">
+              <input formControlName="location" placeholder="Gym Location (New)" class="w-full p-3 border rounded-lg focus:ring-blue-500 focus:border-blue-500">
+              <div>
+                <label class="block text-sm text-gray-600 mb-1 font-medium">Gym Image (Optional)</label>
+                <input type="file" (change)="onFileSelected($event)" class="w-full text-sm p-2 bg-white border rounded-lg">
+              </div>
+              <button type="submit" [disabled]="createGymForm.invalid" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition font-bold disabled:bg-gray-400">Create Gym</button>
+            </form>
+          </div>
+
+          <!-- 2. Update Gym Form -->
+          <div class="lg:col-span-1 bg-yellow-50 p-6 rounded-xl h-fit border-l-4 border-yellow-600">
+            <h3 class="font-bold text-xl mb-4 text-yellow-800">Update Existing Gym</h3>
+            <form [formGroup]="updateGymForm" (ngSubmit)="onUpdateGym()" class="space-y-4">
+              <input formControlName="id" type="number" placeholder="Gym ID to Update" class="w-full p-3 border rounded-lg bg-white">
+              <input formControlName="location" placeholder="New Location" class="w-full p-3 border rounded-lg focus:ring-yellow-500 focus:border-yellow-500">
+              <button type="submit" [disabled]="updateGymForm.invalid" class="w-full bg-yellow-600 text-white py-3 rounded-lg hover:bg-yellow-700 transition font-bold disabled:bg-gray-400">Update Gym</button>
+            </form>
+          </div>
+
+          <!-- 3. Delete Gym -->
+          <div class="lg:col-span-1 bg-red-50 p-6 rounded-xl h-fit border-l-4 border-red-600">
+            <h3 class="font-bold text-xl mb-4 text-red-800">Delete Gym</h3>
+            <div class="space-y-4">
+              <input [(ngModel)]="deleteGymId" type="number" placeholder="Gym ID to Delete" class="w-full p-3 border rounded-lg bg-white">
+              <button (click)="onDeleteGym()" [disabled]="!deleteGymId" class="w-full bg-red-600 text-white py-3 rounded-lg hover:bg-red-700 transition font-bold disabled:bg-gray-400">Delete Gym</button>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- TRAINERS TAB -->
+      @if (activeTab === 'trainers') {
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+          <!-- 1. Create Trainer Form -->
+          <div class="lg:col-span-1 bg-indigo-50 p-6 rounded-xl h-fit border-l-4 border-indigo-600">
+            <h3 class="font-bold text-xl mb-4 text-indigo-800">Create New Trainer</h3>
+            <form [formGroup]="createTrainerForm" (ngSubmit)="onCreateTrainer()" class="space-y-4">
+              <input formControlName="userId" type="number" placeholder="Existing User ID" class="w-full p-3 border rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+              <input formControlName="specialty" placeholder="Specialty" class="w-full p-3 border rounded-lg focus:ring-indigo-500 focus:border-indigo-500">
+              <button type="submit" [disabled]="createTrainerForm.invalid" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition font-bold disabled:bg-gray-400">Create Trainer</button>
+            </form>
+          </div>
+
+          <!-- 2. Update Trainer Form -->
+          <div class="lg:col-span-1 bg-yellow-50 p-6 rounded-xl h-fit border-l-4 border-yellow-600">
+            <h3 class="font-bold text-xl mb-4 text-yellow-800">Update Trainer</h3>
+            <form [formGroup]="updateTrainerForm" (ngSubmit)="onUpdateTrainer()" class="space-y-4">
+              <input formControlName="id" type="number" placeholder="Trainer ID to Update" class="w-full p-3 border rounded-lg bg-white">
+              <input formControlName="specialty" placeholder="New Specialty" class="w-full p-3 border rounded-lg focus:ring-yellow-500 focus:border-yellow-500">
+              <button type="submit" [disabled]="updateTrainerForm.invalid" class="w-full bg-yellow-600 text-white py-3 rounded-lg hover:bg-yellow-700 transition font-bold disabled:bg-gray-400">Update Trainer</button>
+            </form>
+          </div>
+
+          <!-- 3. Delete Trainer -->
+          <div class="lg:col-span-1 bg-red-50 p-6 rounded-xl h-fit border-l-4 border-red-600">
+            <h3 class="font-bold text-xl mb-4 text-red-800">Delete Trainer</h3>
+            <div class="space-y-4">
+              <input [(ngModel)]="deleteTrainerId" type="number" placeholder="Trainer ID to Delete" class="w-full p-3 border rounded-lg bg-white">
+              <button (click)="onDeleteTrainer()" [disabled]="!deleteTrainerId" class="w-full bg-red-600 text-white py-3 rounded-lg hover:bg-red-700 transition font-bold disabled:bg-gray-400">Delete Trainer</button>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- REVIEWS TAB -->
+      @if (activeTab === 'reviews') {
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <!-- Delete Gym Review -->
+          <div class="bg-red-50 p-6 rounded-xl h-fit border-l-4 border-red-600">
+            <h3 class="font-bold text-xl mb-4 text-red-800">Delete Gym Review</h3>
+            <div class="space-y-4">
+              <input [(ngModel)]="deleteGymReviewId" type="number" placeholder="Gym Review ID to Delete" class="w-full p-3 border rounded-lg bg-white">
+              <button (click)="onDeleteGymReview()" [disabled]="!deleteGymReviewId" class="w-full bg-red-600 text-white py-3 rounded-lg hover:bg-red-700 transition font-bold disabled:bg-gray-400">Delete Gym Review</button>
+            </div>
+          </div>
+
+          <!-- Delete Trainer Review -->
+          <div class="bg-red-50 p-6 rounded-xl h-fit border-l-4 border-red-600">
+            <h3 class="font-bold text-xl mb-4 text-red-800">Delete Trainer Review</h3>
+            <div class="space-y-4">
+              <input [(ngModel)]="deleteTrainerReviewId" type="number" placeholder="Trainer Review ID to Delete" class="w-full p-3 border rounded-lg bg-white">
+              <button (click)="onDeleteTrainerReview()" [disabled]="!deleteTrainerReviewId" class="w-full bg-red-600 text-white py-3 rounded-lg hover:bg-red-700 transition font-bold disabled:bg-gray-400">Delete Trainer Review</button>
+            </div>
+          </div>
+        </div>
+      }
+
+      <!-- USERS TAB -->
+      @if (activeTab === 'users') {
+        <div class="max-w-xl mx-auto text-center">
+          <h3 class="text-2xl font-bold mb-8 text-gray-800 border-b pb-2">User Account Deletion</h3>
+          <div class="bg-red-50 border border-red-200 rounded-xl p-8 shadow-inner">
+            <h4 class="font-bold text-xl text-red-800 mb-2">Permanently Delete User</h4>
+
+            <div class="flex gap-3 max-w-xs mx-auto">
+              <input [(ngModel)]="userIdToDelete" type="number" placeholder="Enter User ID" class="w-full p-3 border border-red-300 rounded-lg text-center font-mono">
+            </div>
+            <button (click)="onDeleteUser()" [disabled]="!userIdToDelete"
+                    class="mt-6 bg-red-600 text-white px-8 py-3 rounded-lg hover:bg-red-700 disabled:bg-gray-300 transition font-bold shadow-md">
+              Delete User ID {{userIdToDelete || '?'}}
+            </button>
+
+            <div class="mt-4 text-xs text-red-700">
+              *Ensure the ID is correct before pressing Delete.
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>
