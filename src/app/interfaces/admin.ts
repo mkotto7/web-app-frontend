@@ -1,53 +1,48 @@
 export interface LoginResponseDto {
-    token: string;
-}
-
-export interface UserInfo {
-    id: number;
-    username: string;
-    email: string;
-    membership?: number;
-    isTrainer?: boolean;
+  token: string;
 }
 
 export interface GymCreateDto {
-    location: string;
-    gymImageUrl?: string;
+  location: string;
+  gymImageUrl?: string;
 }
 
 export interface GymUpdateDto {
-    location: string;
+  location: string;
 }
-
-export interface GymDto {
-    id: number;
-    location: string;
-    gymImageUrl?: string;
-}
-
 
 export interface TrainerCreateDto {
-    userId: number;
-    specialty: string;
+  userId: number;
+  specialty: string;
 }
 
 export interface TrainerUpdateDto {
-    specialty: string;
+  specialty: string;
 }
 
-export interface TrainerDto {
-    id: number;
-    specialty: string;
-    username?: string;
-    firstName?: string;
-    lastName?: string;
-    description?: string;
+export interface AdminGymDto {
+  id: number;
+  location: string;
+  gymImageUrl?: string;
 }
 
-export interface ReviewDto {
-    id: number;
-    reviewText: string;
-    rating: number;
-    entityId: number;
-    authorName: string;
+export interface AdminTrainerDto {
+  id: number;
+  username: string;
+  specialty: string;
+}
+
+export interface AdminReviewDto {
+  id: number;
+  reviewText: string;
+  rating: number;
+  authorUsername: string;
+  entityId: number;
+}
+
+export interface AdminUserDto {
+  id: number;
+  username: string;
+  email: string;
+  isTrainer: boolean;
 }
