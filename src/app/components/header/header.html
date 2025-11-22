@@ -9,7 +9,14 @@
   >
     MuscleGym
   </a>
-
+  @if (auth.isTrainer && auth.isLoggedIn) {
+    <div
+      class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
+      [routerLink]="['/admin']"
+    >
+      Admin Board
+    </div>
+  }
   <div id="pages" class="hidden md:flex space-x-6 items-center">
     <div
       class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
