@@ -28,3 +28,13 @@ To build the application, use the following command.
 ```sh
 ng build
 ```
+## Building and running the Docker image
+Build the image.
+```
+docker build -t iti0302-frontend .
+```
+To run the image, use the following command.
+```
+docker run -p 3000:80 iti0302-frontend
+```
+
