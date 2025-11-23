@@ -36,3 +36,9 @@ To build the application, use the following command.
 ```sh
 ng build
 ```
+
+## Docker container
+To run the application in a Docker container, use the following command.
+```sh
+docker-compose up -d
+```
