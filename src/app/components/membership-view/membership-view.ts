@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {UserService} from '../../services/user-service';
 import {UserInfo} from '../../interfaces/user-details-interface';
@@ -10,7 +10,9 @@ import {UserInfo} from '../../interfaces/user-details-interface';
 })
 export class MembershipView {
   user!: UserInfo | null;
-  constructor(private http: HttpClient, private userService: UserService) {}
+
+  constructor(private readonly http: HttpClient, private readonly userService: UserService) {
+  }
 
 
   subscribe(tierName: string) {
@@ -24,7 +26,7 @@ export class MembershipView {
       next: () => alert('Subscribed!'),
       error: () => alert('Something went wrong'),
     });
-    }
+  }
 }
 
 

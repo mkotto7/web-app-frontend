@@ -7,8 +7,8 @@ import { GymReviewRequestInfo, GymReviewResponseInfo } from '../interfaces/gymre
   providedIn: 'root'
 })
 export class ReviewService {
-  private http = inject(HttpClient);
-  private apiUrl = '/api/gyms';
+  private readonly http = inject(HttpClient);
+  private readonly apiUrl = '/api/gyms';
 
   getGymReviewsById(gymId: number): Observable<GymReviewResponseInfo[]> {
     return this.http.get<GymReviewResponseInfo[]>(`${this.apiUrl}/${gymId}/reviews`);

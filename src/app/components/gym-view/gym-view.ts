@@ -10,7 +10,7 @@ import {GymService} from '../../services/gym'
 })
 export class GymView {
   gymLocations: GymlocationInfo[] = [];
-  private gymService: GymService = inject(GymService);
+  private readonly gymService: GymService = inject(GymService);
 
   constructor() {
     this.gymService.getAllGymLocations().subscribe({

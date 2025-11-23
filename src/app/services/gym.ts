@@ -7,8 +7,8 @@ import { HttpClient } from '@angular/common/http';
   providedIn: 'root'
 })
 export class GymService {
-  private http = inject(HttpClient);
-  private url = '/api/gyms';
+  private readonly http = inject(HttpClient);
+  private readonly url = '/api/gyms';
 
 
   getAllGymLocations(): Observable<GymlocationInfo[]> {
