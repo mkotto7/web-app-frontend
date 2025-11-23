@@ -1,4 +1,4 @@
-import {Component, inject, input, OnInit} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import {GymlocationInfo} from '../../interfaces/gymlocation';
 import {GymService} from '../../services/gym';
@@ -21,10 +21,10 @@ import { CommonModule } from '@angular/common';
   templateUrl: './gym-details.html',
 })
 export class GymDetails implements OnInit {
-  private route = inject(ActivatedRoute);
-  private gymService = inject(GymService);
-  private reviewService = inject(ReviewService);
-  private fb = inject(FormBuilder)
+  private readonly route = inject(ActivatedRoute);
+  private readonly gymService = inject(GymService);
+  private readonly reviewService = inject(ReviewService);
+  private readonly fb = inject(FormBuilder)
 
   gymLocation?: GymlocationInfo;
   gymImageUrl?: string;

@@ -8,7 +8,7 @@ import {JwtPayload} from '../interfaces/jwt-payload';
 export class AuthService {
   private readonly authUrl = '/api/public';
   isLoggedIn = false
-  private tokenKey = 'token';
+  private readonly tokenKey = 'token';
   isTrainer = false;
 
   constructor(private readonly http: HttpClient) {}

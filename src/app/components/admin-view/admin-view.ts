@@ -16,8 +16,8 @@ import {
   templateUrl: './admin-view.html',
 })
 export class AdminView implements OnInit {
-  private fb = inject(FormBuilder);
-  private adminService = inject(AdminService);
+  private readonly fb = inject(FormBuilder);
+  private readonly adminService = inject(AdminService);
 
   activeTab: 'gyms' | 'trainers' | 'users' | 'reviews' = 'gyms';
 

@@ -4,7 +4,7 @@
   <div class="gym-image w-full md:w-32 flex-shrink-0 mb-4 md:mb-0 md:mr-4">
     <img
       [src]="gymImageUrl"
-      alt="Gym Image"
+      alt="Gym"
       class="w-full h-24 md:h-32 object-cover rounded-lg"
     />
   </div>
@@ -12,7 +12,7 @@
   <div class="flex-1 flex flex-col justify-between">
     <p
       class="listing-heading text-lg font-semibold text-indigo-600 hover:text-indigo-800 cursor-pointer transition-colors"
-      (click)="goToDetails()"
+      (click)=goToDetails() (keydown.enter)=goToDetails() (keydown.space)="goToDetails()"
     >
       {{ gymLocation.location }}
     </p>
