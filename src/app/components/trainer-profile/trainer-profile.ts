@@ -1,15 +1,17 @@
-import {Component, inject, OnInit} from '@angular/core';
+import {Component, inject, OnInit, signal} from '@angular/core';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
 import {BookingCreateData, BookingResponseData} from '../../interfaces/booking';
 import {UserService} from '../../services/user-service';
 import {UserInfo} from '../../interfaces/user-details-interface';
 import {AuthService} from '../../services/auth.service';
 import {Router} from '@angular/router';
+import {UserProfileEditView} from '../user-profile-view/user-profile-edit-view/user-profile-edit-view';
 
 @Component({
   selector: 'app-trainer-profile',
   imports: [
     ReactiveFormsModule,
+    UserProfileEditView,
   ],
   templateUrl: './trainer-profile.html',
 })
@@ -24,6 +26,8 @@ export class TrainerProfile implements  OnInit{
   bookings: BookingResponseData[] = []
   userInfo?: UserInfo;
   imageUrl?: string;
+  isEditing = signal(false);
+
 
 
   ngOnInit(): void {
@@ -44,6 +48,9 @@ export class TrainerProfile implements  OnInit{
       },
       error: err => console.error('Error loading user', err)
     });
+  }
+  onStartEditing(): void {
+    this.isEditing.set(true);
   }
 
   logout(): void {
