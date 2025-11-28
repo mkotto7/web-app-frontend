@@ -1,6 +1,6 @@
 import {Component, inject} from '@angular/core';
 import {GymLocation} from '../gym-location/gym-location';
-import {GymlocationInfo} from '../../interfaces/gymlocation'
+import {GymLocationInfo} from '../../interfaces/gymlocation'
 import {GymService} from '../../services/gym'
 
 @Component({
@@ -9,12 +9,12 @@ import {GymService} from '../../services/gym'
   templateUrl: './gym-view.html',
 })
 export class GymView {
-  gymLocations: GymlocationInfo[] = [];
+  gymLocations: GymLocationInfo[] = [];
   private readonly gymService: GymService = inject(GymService);
 
   constructor() {
     this.gymService.getAllGymLocations().subscribe({
-      next: (gymLocationInfo: GymlocationInfo[]) => {
+      next: (gymLocationInfo: GymLocationInfo[]) => {
         this.gymLocations = gymLocationInfo;
       },
       error: (err) => console.error('Error loading gyms:', err)

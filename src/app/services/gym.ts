@@ -1,5 +1,5 @@
 import {inject, Injectable} from '@angular/core';
-import {GymlocationInfo} from '../interfaces/gymlocation';
+import {GymLocationInfo} from '../interfaces/gymlocation';
 import {Observable} from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 
@@ -11,12 +11,12 @@ export class GymService {
   private readonly url = '/api/gyms';
 
 
-  getAllGymLocations(): Observable<GymlocationInfo[]> {
-    return this.http.get<GymlocationInfo[]>(this.url);
+  getAllGymLocations(): Observable<GymLocationInfo[]> {
+    return this.http.get<GymLocationInfo[]>(this.url);
   }
 
-  getGymLocation(id: number): Observable<GymlocationInfo> {
-    return this.http.get<GymlocationInfo>(`${this.url}/${id}`);
+  getGymLocation(id: number): Observable<GymLocationInfo> {
+    return this.http.get<GymLocationInfo>(`${this.url}/${id}`);
   }
 
   getGymImage(filename: string | undefined): Observable<Blob> {

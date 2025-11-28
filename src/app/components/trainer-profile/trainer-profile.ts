@@ -28,8 +28,6 @@ export class TrainerProfile implements  OnInit{
   imageUrl?: string;
   isEditing = signal(false);
 
-
-
   ngOnInit(): void {
     console.log('TrainerProfile initialized');
     this.loadBookings();
@@ -56,7 +54,7 @@ export class TrainerProfile implements  OnInit{
   logout(): void {
     this.authService.logout();
     this.authService.isLoggedIn = false;
-    this.router.navigate(['/login']);
+    this.router.navigate(['/']);
   }
 
   onSubmit(): void {
@@ -86,6 +84,5 @@ export class TrainerProfile implements  OnInit{
       }
     });
   }
-
 }
 

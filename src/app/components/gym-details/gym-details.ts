@@ -1,6 +1,6 @@
 import {Component, inject, OnInit} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import {GymlocationInfo} from '../../interfaces/gymlocation';
+import {GymLocationInfo} from '../../interfaces/gymlocation';
 import {GymService} from '../../services/gym';
 import { ReviewService } from '../../services/review';
 import {
@@ -26,7 +26,7 @@ export class GymDetails implements OnInit {
   private readonly reviewService = inject(ReviewService);
   private readonly fb = inject(FormBuilder)
 
-  gymLocation?: GymlocationInfo;
+  gymLocation?: GymLocationInfo;
   gymImageUrl?: string;
 
   reviews: GymReviewResponseInfo[] = [];

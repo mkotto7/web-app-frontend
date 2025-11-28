@@ -65,7 +65,7 @@ export class UserProfileView implements OnInit {
   logout(): void {
     this.authService.logout();
     this.authService.isLoggedIn = false;
-    this.router.navigate(['/login']);
+    this.router.navigate(['/']);
   }
 
   onStartEditing(): void {
