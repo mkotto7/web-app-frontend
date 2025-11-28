@@ -10,14 +10,18 @@
   </div>
 
   <div class="flex-1 text-center md:text-left">
-    <p class="text-lg font-semibold text-indigo-600">
+    <div class="cursor-pointer text-lg font-semibold text-indigo-600"
+         (click)="goToBookings()"
+         (keydown.enter)="goToBookings()"
+         (keydown.space)="goToBookings()"
+    >
       {{ trainerDetails.username }}
-    </p>
-    <p class="text-gray-500 mt-1">
+    </div>
+    <div class="text-gray-500 mt-1">
       Rating: {{ trainerDetails.rating }}
-    </p>
-    <p class="text-gray-500 mt-1">
+    </div>
+    <div class="text-gray-500 mt-1">
       Comment: {{ trainerDetails.specialty }}
-    </p>
+    </div>
   </div>
 </section>

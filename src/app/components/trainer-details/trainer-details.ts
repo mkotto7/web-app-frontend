@@ -1,6 +1,7 @@
 import {Component, inject, Input, OnChanges} from '@angular/core';
 import { TrainerDetailsInfo } from '../../interfaces/trainer-details-interface'
 import { UserService } from '../../services/user-service';
+import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-trainer-details',
@@ -8,12 +9,12 @@ import { UserService } from '../../services/user-service';
   templateUrl: './trainer-details.html',
 })
 export class TrainerDetails implements OnChanges {
+  private readonly router: Router = inject(Router);
   @Input() trainerDetails!: TrainerDetailsInfo;
   userService: UserService = inject(UserService);
   imageUrl?: string;
 
   ngOnChanges() {
-    console.log(this.trainerDetails)
     if (this.trainerDetails) {
       this.userService.getUserImage(this.trainerDetails.userImageUrl).subscribe({
         next: (blob: Blob) => { this.imageUrl = URL.createObjectURL(blob) },
@@ -21,6 +22,9 @@ export class TrainerDetails implements OnChanges {
         }
       )
     }
+  }
 
+  goToBookings() {
+    this.router.navigate(['/bookings', this.trainerDetails.trainerId])
   }
 }
