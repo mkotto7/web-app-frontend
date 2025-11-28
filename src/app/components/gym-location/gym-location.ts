@@ -1,5 +1,5 @@
 import {Component, inject, Input, OnInit} from '@angular/core';
-import {GymlocationInfo} from '../../interfaces/gymlocation';
+import {GymLocationInfo} from '../../interfaces/gymlocation';
 import {Router} from '@angular/router';
 import {GymService} from '../../services/gym';
 import { CommonModule } from '@angular/common';
@@ -11,7 +11,7 @@ import { CommonModule } from '@angular/common';
   templateUrl: './gym-location.html',
 })
 export class GymLocation implements OnInit {
-  @Input() gymLocation!: GymlocationInfo;
+  @Input() gymLocation!: GymLocationInfo;
   private readonly gymService = inject(GymService);
   gymImageUrl?: string;
   private readonly router = inject(Router);
