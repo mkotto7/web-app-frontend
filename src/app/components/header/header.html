@@ -22,7 +22,7 @@
     @if (auth.isLoggedIn) {
       <div
         class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
-        [routerLink]="['/']"
+        [routerLink]="['/gyms']"
       >
         Gyms
       </div>
@@ -57,13 +57,13 @@
     } @else {
       <div class="flex space-x-4">
         <div
-          class="cursor-pointer px-3 py-2 bg-indigo-600 text-white font-medium rounded-md hover:bg-indigo-700 transition-colors"
+          class="cursor-pointer px-5 py-2 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 transition-colors"
           [routerLink]="['/login']"
         >
           Login
         </div>
         <div
-          class="cursor-pointer px-3 py-2 bg-gray-200 text-gray-800 font-medium rounded-md hover:bg-gray-300 transition-colors"
+          class="cursor-pointer px-3 py-2 bg-gray-200 text-gray-800 font-medium rounded-lg hover:bg-gray-300 transition-colors"
           [routerLink]="['/register']"
         >
           Register
