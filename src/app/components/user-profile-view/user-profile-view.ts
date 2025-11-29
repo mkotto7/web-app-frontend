@@ -1,10 +1,11 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import { UserInfo } from '../../interfaces/user-details-interface';
 import { UserService } from '../../services/user-service';
 import { AuthService } from '../../services/auth.service';
 import { CommonModule } from '@angular/common';
 import { UserProfileEditView } from './user-profile-edit-view/user-profile-edit-view';
+import {GymLocationInfo} from '../../interfaces/gymlocation';
 
 @Component({
   selector: 'app-user-profile-view',
@@ -12,6 +13,7 @@ import { UserProfileEditView } from './user-profile-edit-view/user-profile-edit-
   imports: [
     CommonModule,
     UserProfileEditView,
+    RouterLink,
   ],
   templateUrl: 'user-profile-view.html',
 })
@@ -24,6 +26,7 @@ export class UserProfileView implements OnInit {
   imageUrl = signal<string | null>(null);
   isLoading = signal(true);
   isEditing = signal(false);
+  joinedGyms = signal<GymLocationInfo[]>([]);
 
   ngOnInit(): void {
     this.loadUserData();
@@ -59,6 +62,12 @@ export class UserProfileView implements OnInit {
         console.error(err);
         this.isLoading.set(false);
       },
+    });
+    this.userService.getMyGyms().subscribe({
+      next: (gyms) => {
+        this.joinedGyms.set(gyms);
+      },
+      error: (err) => console.error('Failed to load gyms', err)
     });
   }
 

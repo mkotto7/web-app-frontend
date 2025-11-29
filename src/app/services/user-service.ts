@@ -3,6 +3,7 @@ import {UserInfo} from '../interfaces/user-details-interface';
 import {Observable} from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import {BookingCreateData, BookingResponseData} from '../interfaces/booking';
+import {GymLocationInfo} from '../interfaces/gymlocation';
 
 @Injectable({
   providedIn: 'root'
@@ -33,5 +34,9 @@ export class UserService {
 
   updateUser(data: FormData): Observable<any> {
     return this.http.put<any>(`${this.url}/me`, data);
+  }
+
+  getMyGyms(): Observable<GymLocationInfo[]> {
+    return this.http.get<GymLocationInfo[]>(`${this.url}/me/gyms`);
   }
 }

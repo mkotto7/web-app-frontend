@@ -4,14 +4,16 @@ import {BookingCreateData, BookingResponseData} from '../../interfaces/booking';
 import {UserService} from '../../services/user-service';
 import {UserInfo} from '../../interfaces/user-details-interface';
 import {AuthService} from '../../services/auth.service';
-import {Router} from '@angular/router';
+import {Router, RouterLink} from '@angular/router';
 import {UserProfileEditView} from '../user-profile-view/user-profile-edit-view/user-profile-edit-view';
+import {GymLocationInfo} from '../../interfaces/gymlocation';
 
 @Component({
   selector: 'app-trainer-profile',
   imports: [
     ReactiveFormsModule,
     UserProfileEditView,
+    RouterLink
   ],
   templateUrl: './trainer-profile.html',
 })
@@ -24,6 +26,7 @@ export class TrainerProfile implements  OnInit{
     }
   )
   bookings: BookingResponseData[] = []
+  joinedGyms: GymLocationInfo[] = [];
   userInfo?: UserInfo;
   imageUrl?: string;
   isEditing = signal(false);
@@ -45,6 +48,10 @@ export class TrainerProfile implements  OnInit{
         }
       },
       error: err => console.error('Error loading user', err)
+    });
+    this.userService.getMyGyms().subscribe({
+      next: (gyms) => this.joinedGyms = gyms,
+      error: (err) => console.error('Failed to load gyms', err)
     });
   }
   onStartEditing(): void {
