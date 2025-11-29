@@ -27,7 +27,26 @@
           alt="User avatar"
           class="w-68 h-68 rounded-lg object-cover border"
         />
+
+        <div class="mt-4 border-t pt-4">
+          <h3 class="font-semibold text-gray-800 mb-2">My Gyms</h3>
+          @if (joinedGyms.length > 0) {
+            <div class="flex flex-wrap gap-2">
+              @for (gym of joinedGyms; track gym.id) {
+                <span
+                  [routerLink]="['/gymDetails', gym.id]"
+                  class="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm font-medium cursor-pointer hover:bg-blue-200 transition-colors"
+                >
+          {{ gym.location }}
+        </span>
+              }
+            </div>
+          } @else {
+            <p class="text-gray-500 text-sm">No gyms joined.</p>
+          }
+        </div>
       </div>
+
     } @else {
       <p class="text-gray-500">Loading user details...</p>
     }
