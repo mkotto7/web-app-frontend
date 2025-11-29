@@ -2,7 +2,7 @@ export interface UserInfo {
   id: number;
   username: string;
   email: string;
-  membership: number;
+  membership: string;
   isTrainer: boolean;
   userImageUrl?: string;
 }
