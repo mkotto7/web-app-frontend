@@ -9,6 +9,7 @@ import {BookingCreateData, BookingPublicData, BookingPersonalData} from '../inte
 export class BookingService {
   http: HttpClient = inject(HttpClient);
   url: string = "/api/bookings"
+  personalUrl: string = "/api/me/bookings"
 
   getBookings(trainerId?: number, type?: string): Observable<BookingPublicData[]> {
     let params = new HttpParams();
@@ -19,12 +20,20 @@ export class BookingService {
     return this.http.get<BookingPublicData[]>(this.url, { params });
   }
 
-  getBookingsForTrainer(): Observable<BookingPersonalData[]> {
-    return this.http.get<BookingPersonalData[]>('/api/me/bookings');
+  getUserBookings(): Observable<BookingPersonalData[]> {
+    return this.http.get<BookingPersonalData[]>(`${this.personalUrl}`);
+  }
+
+  getTrainerBookings(): Observable<BookingPersonalData[]> {
+    return this.http.get<BookingPersonalData[]>(`${this.personalUrl}/trainer`);
   }
 
   createNewBooking(bookingData: BookingCreateData): Observable<any> {
     return this.http.put(this.url, bookingData )
+  }
+
+  cancelBooking(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.url}/${id}`)
   }
 
   registerForBooking(id: number): Observable<void> {

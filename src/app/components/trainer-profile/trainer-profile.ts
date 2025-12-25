@@ -40,7 +40,6 @@ export class TrainerProfile implements OnInit{
   bookingError = signal<string | null>(null);
 
   ngOnInit(): void {
-    console.log('TrainerProfile initialized');
     this.loadBookings();
     this.userService.getUser().subscribe({
       next: user => {
@@ -49,9 +48,8 @@ export class TrainerProfile implements OnInit{
           this.userService.getUserImage(user.userImageUrl).subscribe({
             next: blob => {
               this.imageUrl = URL.createObjectURL(blob);
-              console.log("imageurl after if: ", this.imageUrl);
             },
-            error: err => console.log("Failed to retrieve user image", err)
+            error: err => console.error("Failed to retrieve user image", err)
           })
         }
       },
@@ -96,7 +94,7 @@ export class TrainerProfile implements OnInit{
   }
 
   loadBookings(): void {
-    this.bookingService.getBookingsForTrainer().subscribe({
+    this.bookingService.getTrainerBookings().subscribe({
       next: (data) => { this.bookings = data },
       error: (err) => { console.error('failed to load', err) }
     });

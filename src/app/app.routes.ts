@@ -12,6 +12,7 @@ import {AdminView} from './components/admin-view/admin-view';
 import {FrontPage} from './components/front-page/front-page';
 import {authGuard} from './guards/auth.guard';
 import {TrainerBookingsView} from './components/trainer-bookings-view/trainer-bookings-view';
+import {UserBookingsView} from './components/user-bookings-view/user-bookings-view';
 
 
 const routeConfig: Routes = [
@@ -66,6 +67,15 @@ const routeConfig: Routes = [
     title: 'Profile',
     data: {
       roles: ['ROLE_USER']
+    },
+    canActivate: [roleGuard]
+  },
+  {
+    path: 'me/bookings',
+    component: UserBookingsView,
+    title: 'My bookings',
+    data: {
+      roles: ['ROLE_USER', 'ROLE_TRAINER']
     },
     canActivate: [roleGuard]
   },

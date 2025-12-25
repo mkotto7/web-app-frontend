@@ -38,6 +38,12 @@
       >
         Membership
       </div>
+      <div
+        class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
+        [routerLink]="['/me/bookings']"
+      >
+        Bookings
+      </div>
       @if (auth.isTrainer) {
         <div
           class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
