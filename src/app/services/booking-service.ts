@@ -10,10 +10,6 @@ export class BookingService {
   http: HttpClient = inject(HttpClient);
   url: string = "/api/bookings"
 
-  createNewBooking(bookingData: BookingCreateData): Observable<any> {
-    return this.http.put(this.url, bookingData )
-  }
-
   getBookings(trainerId?: number, type?: string): Observable<BookingPublicData[]> {
     let params = new HttpParams();
 
@@ -23,12 +19,15 @@ export class BookingService {
     return this.http.get<BookingPublicData[]>(this.url, { params });
   }
 
-  getBookingsForTrainer(trainerId?: number, type?: string): Observable<BookingPersonalData[]> {
-    let params = new HttpParams();
+  getBookingsForTrainer(): Observable<BookingPersonalData[]> {
+    return this.http.get<BookingPersonalData[]>(this.url);
+  }
 
-    if (trainerId) params = params.set('trainerId', trainerId);
-    if (type) params = params.set('type', type);
+  createNewBooking(bookingData: BookingCreateData): Observable<any> {
+    return this.http.put(this.url, bookingData )
+  }
 
-    return this.http.get<BookingPersonalData[]>(this.url, { params });
+  registerForBooking(id: number): Observable<any> {
+    return this.http.post(`${this.url}/${id}`, null)
   }
 }

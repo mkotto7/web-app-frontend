@@ -63,6 +63,11 @@
       <div class="grid md:grid-cols-4 gap-4">
         @for (booking of bookings; track booking.id) {
           <div class="p-4 border rounded-xl shadow-sm bg-gray-50 hover:shadow-md transition">
+            @if (booking.username) {
+              <p><strong>Booked by:</strong> {{ booking.username }}</p>
+            } @else {
+              <p><strong>Status: available</strong></p>
+            }
             <p><strong>Date:</strong> {{ booking.date }}</p>
             <p><strong>Type:</strong> {{ booking.type || '—' }}</p>
           </div>
