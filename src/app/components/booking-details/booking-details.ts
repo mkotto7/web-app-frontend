@@ -1,0 +1,40 @@
+import {Component, EventEmitter, inject, Input, Output} from '@angular/core';
+import {BookingPublicData} from '../../interfaces/booking-interface';
+import {BookingService} from '../../services/booking-service';
+import {HttpErrorResponse} from '@angular/common/http';
+import {NgClass} from '@angular/common';
+
+@Component({
+  selector: 'app-booking-details',
+  imports: [
+    NgClass
+  ],
+  templateUrl: './booking-details.html',
+})
+export class BookingDetails {
+  @Input({ required: true }) booking!: BookingPublicData;
+  @Output() bookedSuccess = new EventEmitter<number>();
+
+  isBooked = false;
+  isBooking = false;
+  errorMessage: string | null = null;
+  private readonly bookingService: BookingService = inject(BookingService);
+
+  onBook(id: number) {
+    this.isBooking = true;
+    this.errorMessage = null;
+
+    this.bookingService.registerForBooking(id).subscribe({
+      next: () => {
+        this.isBooking = false;
+        this.isBooked = true;
+        setTimeout(() => { this.bookedSuccess.emit(id) }, 2900);
+      },
+      error: (err) => {
+        const errorBody = err.error as HttpErrorResponse;
+        this.errorMessage = errorBody.message || "Failed to book session.";
+        this.isBooking = false;
+      }
+    });
+  }
+}

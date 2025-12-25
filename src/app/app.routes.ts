@@ -11,7 +11,7 @@ import {TrainerProfile} from './components/trainer-profile/trainer-profile';
 import {AdminView} from './components/admin-view/admin-view';
 import {FrontPage} from './components/front-page/front-page';
 import {authGuard} from './guards/auth.guard';
-import {TrainerBookings} from './components/trainer-bookings-view/trainer-bookings-view';
+import {TrainerBookingsView} from './components/trainer-bookings-view/trainer-bookings-view';
 
 
 const routeConfig: Routes = [
@@ -56,7 +56,7 @@ const routeConfig: Routes = [
   },
   {
     path: 'bookings/:trainerId',
-    component: TrainerBookings,
+    component: TrainerBookingsView,
     title: 'Bookings',
     canActivate: [authGuard]
   },

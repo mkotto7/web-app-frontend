@@ -27,7 +27,7 @@ export class BookingService {
     return this.http.put(this.url, bookingData )
   }
 
-  registerForBooking(id: number): Observable<any> {
-    return this.http.post(`${this.url}/${id}`, null)
+  registerForBooking(id: number): Observable<void> {
+    return this.http.post<void>(`${this.url}/${id}`, null)
   }
 }
