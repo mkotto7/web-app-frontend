@@ -20,7 +20,7 @@ export class BookingService {
   }
 
   getBookingsForTrainer(): Observable<BookingPersonalData[]> {
-    return this.http.get<BookingPersonalData[]>(this.url);
+    return this.http.get<BookingPersonalData[]>('/api/me/bookings');
   }
 
   createNewBooking(bookingData: BookingCreateData): Observable<any> {

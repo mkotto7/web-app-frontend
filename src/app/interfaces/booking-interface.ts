@@ -1,5 +1,5 @@
 export interface BookingCreateData {
-  date: Date
+  date: string,
   type: string
 }
 

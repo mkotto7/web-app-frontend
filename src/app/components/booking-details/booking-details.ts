@@ -2,12 +2,13 @@ import {Component, EventEmitter, inject, Input, Output} from '@angular/core';
 import {BookingPublicData} from '../../interfaces/booking-interface';
 import {BookingService} from '../../services/booking-service';
 import {HttpErrorResponse} from '@angular/common/http';
-import {NgClass} from '@angular/common';
+import {DatePipe, NgClass} from '@angular/common';
 
 @Component({
   selector: 'app-booking-details',
   imports: [
-    NgClass
+    NgClass,
+    DatePipe
   ],
   templateUrl: './booking-details.html',
 })

@@ -7,12 +7,16 @@ import {AuthService} from '../../services/auth.service';
 import {Router} from '@angular/router';
 import {UserProfileEditView} from '../user-profile-view/user-profile-edit-view/user-profile-edit-view';
 import {BookingService} from '../../services/booking-service';
+import {DatePipe, NgClass} from '@angular/common';
+import {HttpErrorResponse} from '@angular/common/http';
 
 @Component({
   selector: 'app-trainer-profile',
   imports: [
     ReactiveFormsModule,
     UserProfileEditView,
+    DatePipe,
+    NgClass,
   ],
   templateUrl: './trainer-profile.html',
 })
@@ -22,13 +26,18 @@ export class TrainerProfile implements OnInit{
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   createBooking = new FormGroup({
-      date: new FormControl(new Date()), type: new FormControl('', Validators.required)
+    date: new FormControl(''),
+    type: new FormControl('', Validators.required)
     }
   )
   bookings: BookingPersonalData[] = []
   userInfo?: UserInfo;
   imageUrl?: string;
+
   isEditing = signal(false);
+  isSubmitting = signal(false);
+  bookingSuccess = signal<string | null>(null);
+  bookingError = signal<string | null>(null);
 
   ngOnInit(): void {
     console.log('TrainerProfile initialized');
@@ -61,16 +70,28 @@ export class TrainerProfile implements OnInit{
   }
 
   onSubmit(): void {
+    this.isSubmitting.set(true);
+    this.bookingError.set(null);
+    this.bookingSuccess.set(null);
+
     const bookingData: BookingCreateData = {
       date: this.createBooking.value?.date!,
       type: this.createBooking.value?.type!
     }
+
     this.bookingService.createNewBooking(bookingData).subscribe({
       next: () => {
-        alert("Successful");
+        this.isSubmitting.set(false);
+        this.bookingSuccess.set("Booking created successfully!");
+        this.createBooking.reset();
         this.loadBookings();
+        setTimeout(() => this.bookingSuccess.set(null), 3000);
       },
-      error: (err: any) => { alert('failed') },
+      error: (err: any) => {
+        this.isSubmitting.set(false);
+        const errorBody = err.error as HttpErrorResponse;
+        this.bookingError.set(errorBody.message);
+      },
     });
   }
 
