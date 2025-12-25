@@ -1,6 +1,7 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
-import {TrainerService} from '../../services/trainer-service';
+import {BookingService} from '../../services/booking-service';
+import {BookingResponseData} from '../../interfaces/booking';
 
 @Component({
   selector: 'app-trainer-bookings-view',
@@ -8,12 +9,19 @@ import {TrainerService} from '../../services/trainer-service';
   templateUrl: './trainer-bookings-view.html',
 })
 export class TrainerBookings implements OnInit {
-  trainerService: TrainerService = inject(TrainerService);
+  bookingService: BookingService = inject(BookingService);
   trainerId: number | null = null;
+  bookings: BookingResponseData[] | null = null;
 
   constructor(private readonly route: ActivatedRoute) {}
 
   ngOnInit() {
     this.trainerId = Number(this.route.snapshot.paramMap.get("trainerId"));
+
+    this.bookingService.getBookings(this.trainerId).subscribe({
+      next: (bookings) => this.bookings = bookings,
+      error: (err) => console.error("Failed to load bookings", err)
+      }
+    );
   }
 }
