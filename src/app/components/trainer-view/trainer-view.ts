@@ -9,7 +9,7 @@ import { FormsModule } from '@angular/forms';
   imports: [TrainerDetails, FormsModule],
   templateUrl: './trainer-view.html',
 })
-export class TrainerView implements OnInit{
+export class TrainerView implements OnInit {
   trainerDetailsList: TrainerDetailsInfo[] = [];
   trainerService = inject(TrainerService);
 

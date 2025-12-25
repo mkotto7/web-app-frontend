@@ -1,7 +1,7 @@
 import {Component, inject} from '@angular/core';
 import {GymLocation} from '../gym-location/gym-location';
 import {GymLocationInfo} from '../../interfaces/gymlocation'
-import {GymService} from '../../services/gym'
+import {GymService} from '../../services/gym-service'
 
 @Component({
   selector: 'app-gym-view',

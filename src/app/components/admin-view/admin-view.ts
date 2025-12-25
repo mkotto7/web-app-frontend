@@ -1,7 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators, FormsModule } from '@angular/forms';
-import { AdminService } from '../../services/admin';
+import { AdminService } from '../../services/admin-service';
 import {
   AdminGymDto,
   AdminTrainerDto,

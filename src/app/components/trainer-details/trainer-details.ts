@@ -15,7 +15,7 @@ export class TrainerDetails implements OnChanges {
   imageUrl?: string;
 
   ngOnChanges() {
-    if (this.trainerDetails) {
+    if (this.trainerDetails.userImageUrl) {
       this.userService.getUserImage(this.trainerDetails.userImageUrl).subscribe({
         next: (blob: Blob) => { this.imageUrl = URL.createObjectURL(blob) },
         error: (err) => console.error("Failed to load user image", err)

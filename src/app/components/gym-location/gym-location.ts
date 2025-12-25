@@ -1,7 +1,7 @@
 import {Component, inject, Input, OnInit} from '@angular/core';
 import {GymLocationInfo} from '../../interfaces/gymlocation';
 import {Router} from '@angular/router';
-import {GymService} from '../../services/gym';
+import {GymService} from '../../services/gym-service';
 import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-gym-location',
@@ -17,7 +17,7 @@ export class GymLocation implements OnInit {
   private readonly router = inject(Router);
 
   ngOnInit() {
-    if (this.gymLocation) {
+    if (this.gymLocation.gymImageUrl) {
       this.gymService.getGymImage(this.gymLocation.gymImageUrl).subscribe({
         next: (blob) => {
           this.gymImageUrl = URL.createObjectURL(blob);

@@ -9,7 +9,6 @@ import {Observable} from 'rxjs';
 export class TrainerService {
   private readonly url = '/api/trainers'
   private readonly http = inject(HttpClient)
-  private readonly bookingUrl = 'api/booking'
 
   getTrainers(
     userName: string,
@@ -26,5 +25,4 @@ export class TrainerService {
 
     return this.http.get<Page<TrainerDetailsInfo>>(this.url, { params });
   }
-
 }

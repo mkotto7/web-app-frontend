@@ -6,6 +6,7 @@ import {UserInfo} from '../../interfaces/user-details-interface';
 import {AuthService} from '../../services/auth.service';
 import {Router} from '@angular/router';
 import {UserProfileEditView} from '../user-profile-view/user-profile-edit-view/user-profile-edit-view';
+import {BookingService} from '../../services/booking-service';
 
 @Component({
   selector: 'app-trainer-profile',
@@ -15,8 +16,9 @@ import {UserProfileEditView} from '../user-profile-view/user-profile-edit-view/u
   ],
   templateUrl: './trainer-profile.html',
 })
-export class TrainerProfile implements  OnInit{
+export class TrainerProfile implements OnInit{
   private readonly userService = inject(UserService)
+  private readonly bookingService = inject(BookingService)
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   createBooking = new FormGroup({
@@ -62,7 +64,7 @@ export class TrainerProfile implements  OnInit{
       date: this.createBooking.value?.date!,
       type: this.createBooking.value?.type!
     }
-    this.userService.createNewBooking(bookingData).subscribe({
+    this.bookingService.createNewBooking(bookingData).subscribe({
       next: () => {
         alert("Successful");
         this.loadBookings();
@@ -74,7 +76,7 @@ export class TrainerProfile implements  OnInit{
   }
 
   loadBookings(): void {
-    this.userService.getBookings().subscribe({
+    this.bookingService.getBookings().subscribe({
       next: (data) => {
         console.log('Fetched bookings:', data);
         this.bookings = data

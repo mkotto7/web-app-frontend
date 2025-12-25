@@ -1,8 +1,8 @@
 import {Component, inject, OnInit} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import {GymLocationInfo} from '../../interfaces/gymlocation';
-import {GymService} from '../../services/gym';
-import { ReviewService } from '../../services/review';
+import {GymService} from '../../services/gym-service';
+import { ReviewService } from '../../services/review-service';
 import {
   FormBuilder,
   FormGroup,
