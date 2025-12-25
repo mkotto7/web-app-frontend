@@ -1,5 +1,5 @@
 import {Component, inject, Input, OnInit} from '@angular/core';
-import {GymLocationInfo} from '../../interfaces/gymlocation';
+import {GymLocationInfo} from '../../interfaces/gym-location-interface';
 import {Router} from '@angular/router';
 import {GymService} from '../../services/gym-service';
 import { CommonModule } from '@angular/common';

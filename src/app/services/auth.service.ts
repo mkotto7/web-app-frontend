@@ -2,7 +2,7 @@ import {HttpClient} from '@angular/common/http';
 import {map, Observable} from 'rxjs';
 import {Injectable} from '@angular/core';
 import {jwtDecode} from 'jwt-decode';
-import {JwtPayload} from '../interfaces/jwt-payload';
+import {JwtPayloadInterface} from '../interfaces/jwt-payload-interface';
 
 @Injectable({providedIn: 'root'})
 export class AuthService {
@@ -30,12 +30,12 @@ export class AuthService {
     return localStorage.getItem('token');
   }
 
-  decodeToken(): JwtPayload | null {
+  decodeToken(): JwtPayloadInterface | null {
     const token = this.getToken();
     if (!token) return null;
 
     try {
-      return jwtDecode<JwtPayload>(token);
+      return jwtDecode<JwtPayloadInterface>(token);
     } catch (err) {
       console.error('Invalid token', err);
       return null;

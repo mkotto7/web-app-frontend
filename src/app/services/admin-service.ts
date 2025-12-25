@@ -11,7 +11,7 @@ import {
   AdminTrainerDto,
   AdminReviewDto,
   AdminUserDto
-} from '../interfaces/admin';
+} from '../interfaces/admin-interface';
 
 @Injectable({
   providedIn: 'root'

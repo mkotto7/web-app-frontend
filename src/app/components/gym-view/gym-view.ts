@@ -1,6 +1,6 @@
 import {Component, inject} from '@angular/core';
 import {GymLocation} from '../gym-location/gym-location';
-import {GymLocationInfo} from '../../interfaces/gymlocation'
+import {GymLocationInfo} from '../../interfaces/gym-location-interface'
 import {GymService} from '../../services/gym-service'
 
 @Component({

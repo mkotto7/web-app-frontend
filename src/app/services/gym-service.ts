@@ -1,5 +1,5 @@
 import {inject, Injectable} from '@angular/core';
-import {GymLocationInfo} from '../interfaces/gymlocation';
+import {GymLocationInfo} from '../interfaces/gym-location-interface';
 import {Observable} from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 

@@ -1,6 +1,6 @@
 import {Component, inject, OnInit} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import {GymLocationInfo} from '../../interfaces/gymlocation';
+import {GymLocationInfo} from '../../interfaces/gym-location-interface';
 import {GymService} from '../../services/gym-service';
 import { ReviewService } from '../../services/review-service';
 import {
@@ -9,7 +9,7 @@ import {
   ReactiveFormsModule,
   Validators,
 } from '@angular/forms';
-import { GymReviewResponseInfo, GymReviewRequestInfo } from '../../interfaces/gymreview';
+import { GymReviewResponseInfo, GymReviewRequestInfo } from '../../interfaces/gym-review-interface';
 import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-gym-details',

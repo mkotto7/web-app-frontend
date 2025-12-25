@@ -3,5 +3,4 @@ export interface GymLocationInfo {
   location: string;
   rating: number;
   gymImageUrl?: string;
-
 }

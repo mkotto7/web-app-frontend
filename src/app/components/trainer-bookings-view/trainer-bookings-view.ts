@@ -1,7 +1,7 @@
 import {Component, inject, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {BookingService} from '../../services/booking-service';
-import {BookingResponseData} from '../../interfaces/booking';
+import {BookingPublicData} from '../../interfaces/booking-interface';
 
 @Component({
   selector: 'app-trainer-bookings-view',
@@ -11,7 +11,7 @@ import {BookingResponseData} from '../../interfaces/booking';
 export class TrainerBookings implements OnInit {
   bookingService: BookingService = inject(BookingService);
   trainerId: number | null = null;
-  bookings: BookingResponseData[] | null = null;
+  bookings: BookingPublicData[] | null = null;
 
   constructor(private readonly route: ActivatedRoute) {}
 

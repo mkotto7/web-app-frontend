@@ -7,7 +7,7 @@ import {
   AdminTrainerDto,
   AdminReviewDto,
   AdminUserDto
-} from '../../interfaces/admin';
+} from '../../interfaces/admin-interface';
 
 @Component({
   selector: 'app-admin-view',

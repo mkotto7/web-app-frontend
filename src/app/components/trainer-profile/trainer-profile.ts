@@ -1,6 +1,6 @@
 import {Component, inject, OnInit, signal} from '@angular/core';
 import {FormControl, FormGroup, ReactiveFormsModule, Validators} from '@angular/forms';
-import {BookingCreateData, BookingResponseData} from '../../interfaces/booking';
+import {BookingCreateData, BookingPersonalData} from '../../interfaces/booking-interface';
 import {UserService} from '../../services/user-service';
 import {UserInfo} from '../../interfaces/user-details-interface';
 import {AuthService} from '../../services/auth.service';
@@ -25,7 +25,7 @@ export class TrainerProfile implements OnInit{
       date: new FormControl(new Date()), type: new FormControl('', Validators.required)
     }
   )
-  bookings: BookingResponseData[] = []
+  bookings: BookingPersonalData[] = []
   userInfo?: UserInfo;
   imageUrl?: string;
   isEditing = signal(false);
@@ -49,6 +49,7 @@ export class TrainerProfile implements OnInit{
       error: err => console.error('Error loading user', err)
     });
   }
+
   onStartEditing(): void {
     this.isEditing.set(true);
   }
@@ -69,21 +70,14 @@ export class TrainerProfile implements OnInit{
         alert("Successful");
         this.loadBookings();
       },
-      error: (err: any) => {
-        alert('failed')
-      },
+      error: (err: any) => { alert('failed') },
     });
   }
 
   loadBookings(): void {
-    this.bookingService.getBookings().subscribe({
-      next: (data) => {
-        console.log('Fetched bookings:', data);
-        this.bookings = data
-      },
-      error: (err) => {
-        console.error('failed to load', err)
-      }
+    this.bookingService.getBookingsForTrainer().subscribe({
+      next: (data) => { this.bookings = data },
+      error: (err) => { console.error('failed to load', err) }
     });
   }
 }

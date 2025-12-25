@@ -1,4 +1,4 @@
-export interface JwtPayload {
+export interface JwtPayloadInterface {
   sub: string;
   userID: number;
   isTrainer: boolean;
