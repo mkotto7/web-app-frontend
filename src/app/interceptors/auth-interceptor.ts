@@ -7,7 +7,6 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const token = authService.getToken();
 
   if (token) {
-    console.log('Interceptor running. Token:', token);
     const cloned = req.clone({ setHeaders: { Authorization: `Bearer ${token}` } });
     return next(cloned);
   }

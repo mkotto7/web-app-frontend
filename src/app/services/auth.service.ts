@@ -37,7 +37,6 @@ export class AuthService {
     try {
       return jwtDecode<JwtPayloadInterface>(token);
     } catch (err) {
-      console.error('Invalid token', err);
       return null;
     }
   }
