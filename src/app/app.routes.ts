@@ -89,7 +89,7 @@ const routeConfig: Routes = [
     canActivate: [roleGuard]
   },
   {
-    path: 'admina',
+    path: 'admin',
     component: AdminView,
     title: 'Admin board',
     data: {
