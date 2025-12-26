@@ -16,8 +16,6 @@ import {BookingDetailsPersonal} from '../../booking/booking-details-personal/boo
   imports: [
     ReactiveFormsModule,
     UserProfileEditView,
-    DatePipe,
-    NgClass,
     BookingDetailsPersonal,
   ],
   templateUrl: './trainer-profile.html',
