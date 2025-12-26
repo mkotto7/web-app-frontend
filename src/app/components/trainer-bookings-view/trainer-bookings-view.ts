@@ -2,7 +2,7 @@ import {Component, inject, OnInit} from '@angular/core';
 import {ActivatedRoute} from '@angular/router';
 import {BookingService} from '../../services/booking-service';
 import {BookingPublicData} from '../../interfaces/booking-interface';
-import {BookingDetails} from '../booking-details/booking-details';
+import {BookingDetails} from '../booking-details-public/booking-details';
 
 @Component({
   selector: 'app-trainer-bookings-view',

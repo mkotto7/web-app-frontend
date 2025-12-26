@@ -7,7 +7,6 @@
     <div class="text-center text-gray-600 py-8">Loading your profile...</div>
   } @else {
     <form [formGroup]="editForm" (ngSubmit)="onSubmit()" class="space-y-6">
-      <!-- === Profile Picture === -->
       <div>
         <label for="avatar" class="block font-medium text-gray-700 mb-2"
         >Profile Picture</label
@@ -48,7 +47,6 @@
         </div>
       </div>
 
-      <!-- === Username & Email === -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <div>
           <label for="username" class="block font-medium text-gray-700 mb-1"
@@ -95,7 +93,6 @@
         </div>
       </div>
 
-      <!-- === Password Fields === -->
       <div class="border-t pt-6 space-y-4">
         @if (!showPasswordFields()) {
           <button
@@ -158,10 +155,9 @@
         }
       </div>
 
-      <!-- === Status Messages === -->
       @if (updateSuccessful) {
         <div class="text-center text-green-600 font-medium">
-          Profile updated successfully! Directing back to login page.
+          Profile updated successfully! Redirecting back to login page.
         </div>
       }
       @if (updateFailed) {
@@ -170,7 +166,6 @@
         </div>
       }
 
-      <!-- === Action Buttons === -->
       <div class="flex justify-center gap-3 pt-2">
         <button
           class="cursor-pointer bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700 transition-all"

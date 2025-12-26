@@ -6,7 +6,7 @@
 
     @if (registrationSuccessful) {
       <div class="text-center text-2xl font-semibold text-green-600 py-8">
-        Registration successful!
+        Registration successful! Redirecting to login page.
       </div>
     } @else {
       <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-6">

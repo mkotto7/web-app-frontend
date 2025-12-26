@@ -33,6 +33,10 @@ export class BookingService {
   }
 
   cancelBooking(id: number): Observable<void> {
+    return this.http.patch<void>(`${this.url}/${id}`, {})
+  }
+
+  deleteBooking(id: number): Observable<void> {
     return this.http.delete<void>(`${this.url}/${id}`)
   }
 

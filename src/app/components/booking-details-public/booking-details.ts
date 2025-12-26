@@ -5,7 +5,7 @@ import {HttpErrorResponse} from '@angular/common/http';
 import {DatePipe, NgClass} from '@angular/common';
 
 @Component({
-  selector: 'app-booking-details',
+  selector: 'app-booking-details-public',
   imports: [
     NgClass,
     DatePipe
@@ -14,7 +14,7 @@ import {DatePipe, NgClass} from '@angular/common';
 })
 export class BookingDetails {
   @Input({ required: true }) booking!: BookingPublicData;
-  @Output() bookedSuccess = new EventEmitter<number>();
+  @Output() eventSuccess = new EventEmitter<number>();
 
   isBooked = false;
   isBooking = false;
@@ -29,7 +29,7 @@ export class BookingDetails {
       next: () => {
         this.isBooking = false;
         this.isBooked = true;
-        setTimeout(() => { this.bookedSuccess.emit(id) }, 2900);
+        setTimeout(() => { this.eventSuccess.emit(id) }, 2900);
       },
       error: (err) => {
         const errorBody = err.error as HttpErrorResponse;

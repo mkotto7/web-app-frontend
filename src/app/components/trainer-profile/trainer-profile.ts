@@ -9,6 +9,7 @@ import {UserProfileEditView} from '../user-profile-view/user-profile-edit-view/u
 import {BookingService} from '../../services/booking-service';
 import {DatePipe, NgClass} from '@angular/common';
 import {HttpErrorResponse} from '@angular/common/http';
+import {BookingDetailsPersonal} from '../booking-details-personal/booking-details-personal';
 
 @Component({
   selector: 'app-trainer-profile',
@@ -17,6 +18,7 @@ import {HttpErrorResponse} from '@angular/common/http';
     UserProfileEditView,
     DatePipe,
     NgClass,
+    BookingDetailsPersonal,
   ],
   templateUrl: './trainer-profile.html',
 })
@@ -91,6 +93,10 @@ export class TrainerProfile implements OnInit{
         this.bookingError.set(errorBody.message);
       },
     });
+  }
+
+  onDelete(id: number): void {
+    this.bookings = this.bookings.filter(b => b.id != id);
   }
 
   loadBookings(): void {

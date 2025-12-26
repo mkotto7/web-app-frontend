@@ -9,16 +9,16 @@
   >
     MuscleGym
   </a>
-  @if (auth.isTrainer && auth.isLoggedIn) {
-    <div
-      class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
-      [routerLink]="['/admin']"
-    >
-      Admin Board
-    </div>
-  }
 
   <div id="pages" class="hidden md:flex space-x-6 items-center">
+    @if (auth.isTrainer && auth.isLoggedIn) {
+      <div
+        class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
+        [routerLink]="['/admin']"
+      >
+        Admin Board
+      </div>
+    }
     @if (auth.isLoggedIn) {
       <div
         class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
@@ -47,7 +47,7 @@
       @if (auth.isTrainer) {
         <div
           class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
-          [routerLink]="['/trainer']"
+          [routerLink]="['/me/trainer']"
         >
           Trainer Profile
         </div>

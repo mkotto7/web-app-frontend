@@ -80,7 +80,7 @@ const routeConfig: Routes = [
     canActivate: [roleGuard]
   },
   {
-    path: 'trainer',
+    path: 'me/trainer',
     component: TrainerProfile,
     title: 'Trainer profile',
     data: {

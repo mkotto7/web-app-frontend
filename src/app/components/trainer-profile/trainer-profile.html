@@ -3,8 +3,8 @@
 } @else {
   <div class="flex flex-col lg:flex-row gap-6 p-8 bg-gray-50 min-h-screen items-start">
 
-    <div class="w-full lg:basis-1/4 bg-white shadow-lg rounded-xl p-6 h-fit sticky top-8">
-      <h2 class="text-2xl font-semibold text-gray-800 border-b pb-3 mb-4">
+    <div class="w-full lg:basis-1/4 bg-white shadow-xl rounded-2xl p-8">
+      <h2 class="text-3xl font-semibold text-gray-800 border-b pb-3 mb-4">
         Profile
       </h2>
 
@@ -114,41 +114,8 @@
       <h3 class="text-xl font-semibold text-gray-800 mb-4">Current Sessions</h3>
       <div class="grid grid-cols-1 xl:grid-cols-5 gap-4">
         @for (booking of bookings; track booking.id) {
-          <div
-            [ngClass]="booking.username ? 'bg-indigo-50 border-indigo-200' : 'bg-white border-gray-100'"
-            class="p-4 border rounded-xl shadow-sm hover:shadow-md transition flex flex-col justify-between">
-
-            <div>
-              <div class="flex justify-between items-start mb-3">
-                <span class="text-xs font-bold px-2 py-1 rounded uppercase tracking-wider"
-                      [ngClass]="booking.username ? 'bg-slate-500 text-white' : 'bg-emerald-100 text-emerald-700'">
-                  {{ booking.username ? 'Booked' : 'Available' }}
-                </span>
-              </div>
-
-              @if (booking.username) {
-                <p class="text-sm mb-1">
-                  <strong class="text-gray-600">
-                    Client:
-                  </strong>
-                  {{ booking.username }}
-                </p>
-              }
-
-              <div class="space-y-1">
-                <p class="text-sm font-medium text-gray-800">
-                  {{ booking.date | date: 'MMM d, y' }}
-                </p>
-                <p class="text-lg font-bold text-gray-900 mb-2">
-                  {{ booking.date | date: 'h:mm a' }}
-                </p>
-                <span class="bg-blue-600 text-white pt-1 mt-2 text-sm px-2 py-1 rounded tracking-wider border-t">
-                      {{ booking.type || 'Standard' }}
-                </span>
-
-              </div>
-            </div>
-          </div>
+          <app-booking-details-personal [booking]="booking" (eventSuccess)="onDelete(booking.id)">
+          </app-booking-details-personal>
         } @empty {
           <div class="col-span-full text-center py-12 bg-gray-50 rounded-xl border-2 border-dashed border-gray-200">
             <p class="text-gray-400 italic">No sessions scheduled yet.</p>
