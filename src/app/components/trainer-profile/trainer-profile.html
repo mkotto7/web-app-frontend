@@ -114,7 +114,7 @@
       <h3 class="text-xl font-semibold text-gray-800 mb-4">Current Sessions</h3>
       <div class="grid grid-cols-1 xl:grid-cols-5 gap-4">
         @for (booking of bookings; track booking.id) {
-          <app-booking-details-personal [booking]="booking" (eventSuccess)="onDelete(booking.id)">
+          <app-booking-details-personal [booking]="booking" (eventSuccess)="onDelete($event)">
           </app-booking-details-personal>
         } @empty {
           <div class="col-span-full text-center py-12 bg-gray-50 rounded-xl border-2 border-dashed border-gray-200">

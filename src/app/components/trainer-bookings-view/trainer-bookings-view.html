@@ -2,7 +2,7 @@
   <section class="grid gap-6 mt-8 px-4 justify-center grid-cols-1 md:grid-cols-2 max-w-7xl mx-auto">
 
     @for (booking of bookings; track booking.id) {
-      <app-booking-details-public [booking]="booking" (eventSuccess)="handleBookingRemoved(booking.id)">
+      <app-booking-details-public [booking]="booking" (eventSuccess)="handleBookingRemoved($event)">
       </app-booking-details-public>
     } @empty {
       <div class="col-span-full flex flex-col items-center justify-center py-20 bg-white rounded-2xl border-2 border-dashed border-gray-200">
