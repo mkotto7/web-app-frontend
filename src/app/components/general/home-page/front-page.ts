@@ -8,6 +8,7 @@ interface FeatureCard {
   description: string;
   image: string;
   action: string;
+  queryParams?: any;
   btnText: string;
 }
 
@@ -46,7 +47,8 @@ export class FrontPage {
       title: 'Become a Trainer',
       description: 'Are you a pro? Apply to join our network or upgrade your account to trainer mode.',
       image: '/images/trainer.jpg',
-      action: '/applyForTrainer',
+      action: '/profile',
+      queryParams: { apply: 'true' },
       btnText: 'Apply Now'
     }
   ]);

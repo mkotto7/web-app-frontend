@@ -1,7 +1,7 @@
 import {Component, inject} from '@angular/core';
 import {FormBuilder, ReactiveFormsModule, Validators} from '@angular/forms';
 import {Router} from '@angular/router';
-import {TrainerApplicationService} from '../../../services/trainer-application-service';
+import {TrainerApplicationService} from '../../../../services/trainer-application-service';
 import {CommonModule} from '@angular/common';
 
 @Component({
