@@ -13,6 +13,7 @@ import {FrontPage} from './components/general/home-page/front-page';
 import {authGuard} from './guards/auth.guard';
 import {TrainerBookingsView} from './components/trainer/trainer-bookings-list/trainer-bookings-view';
 import {UserBookingsView} from './components/user/user-bookings-view/user-bookings-view';
+import {ApplyForTrainerView} from './components/user/apply-for-trainer-view/apply-for-trainer-view';
 
 
 const routeConfig: Routes = [
@@ -96,6 +97,12 @@ const routeConfig: Routes = [
       roles: ['ROLE_TRAINER']
     },
     canActivate: [roleGuard]
+  },
+  {
+    path: 'applyForTrainer',
+    component: ApplyForTrainerView,
+    title: 'Apply for trainer',
+    canActivate: [authGuard]
   },
 ];
 export default routeConfig;

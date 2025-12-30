@@ -32,6 +32,11 @@
               class="flex-1 py-3 px-4 rounded-lg font-semibold transition-all text-center whitespace-nowrap">
         Users
       </button>
+      <button (click)="setTab('applications')"
+              [class]="activeTab === 'applications' ? 'bg-blue-600 text-white shadow-lg' : 'text-gray-600 hover:bg-blue-50'"
+              class="flex-1 py-3 px-4 rounded-lg font-semibold transition-all text-center whitespace-nowrap">
+        Applications
+      </button>
     </div>
 
     <!-- Content Area -->
@@ -243,6 +248,39 @@
                 }
               </tbody>
             </table>
+          </div>
+        </div>
+      }
+      <!-- APPLICATIONS TAB -->
+      @if (activeTab === 'applications') {
+        <div class="bg-white p-6 rounded-xl border border-gray-200">
+          <h3 class="font-bold text-xl mb-6 text-purple-800 flex items-center gap-2">
+            <span>Pending Trainer Applications</span>
+            <span class="bg-purple-100 text-purple-800 text-sm px-2 py-1 rounded-full">{{pendingApplications.length}}</span>
+          </h3>
+
+          @if (pendingApplications.length === 0) {
+            <p class="text-gray-500 italic">No pending applications found.</p>
+          }
+
+          <div class="grid gap-4">
+            @for (app of pendingApplications; track app.id) {
+              <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg border hover:shadow-md transition">
+                <div>
+                  <p class="font-bold text-lg">{{ app.username }}</p>
+                  <p class="text-sm text-gray-600">Email: {{ app.email }}</p>
+                  <p class="text-sm text-indigo-600 font-semibold">Specialty: {{ app.specialty }}</p>
+                </div>
+                <div class="flex gap-2">
+                  <button (click)="onApproveApplication(app.id)" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded shadow">
+                    Approve
+                  </button>
+                  <button (click)="onRejectApplication(app.id)" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded shadow">
+                    Reject
+                  </button>
+                </div>
+              </div>
+            }
           </div>
         </div>
       }

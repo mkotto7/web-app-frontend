@@ -6,7 +6,8 @@ import {
   AdminGymDto,
   AdminTrainerDto,
   AdminReviewDto,
-  AdminUserDto
+  AdminUserDto,
+  TrainerApplicationDto
 } from '../../interfaces/admin-interface';
 
 @Component({
@@ -19,7 +20,9 @@ export class AdminView implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly adminService = inject(AdminService);
 
-  activeTab: 'gyms' | 'trainers' | 'users' | 'reviews' = 'gyms';
+  activeTab: 'gyms' | 'trainers' | 'users' | 'reviews' | 'applications' = 'gyms';
+
+  pendingApplications: TrainerApplicationDto[] = [];
 
   adminGyms: AdminGymDto[] = [];
   adminTrainers: AdminTrainerDto[] = [];
@@ -65,7 +68,7 @@ export class AdminView implements OnInit {
     this.loadData();
   }
 
-  setTab(tab: 'gyms' | 'trainers' | 'users' | 'reviews') {
+  setTab(tab: 'gyms' | 'trainers' | 'users' | 'reviews' | 'applications') {
     this.activeTab = tab;
     this.loadData();
   }
@@ -84,6 +87,9 @@ export class AdminView implements OnInit {
         break;
       case 'users':
         this.adminService.getAllAdminUsers().subscribe(data => this.adminUsers = data);
+        break;
+      case 'applications':
+        this.adminService.getPendingApplications().subscribe(data => this.pendingApplications = data);
         break;
     }
   }
@@ -211,5 +217,26 @@ export class AdminView implements OnInit {
         error: err => console.error('User deletion failed:', err)
       });
     }
+  }
+
+  onApproveApplication(id: number) {
+    this.adminService.approveApplication(id).subscribe({
+      next: () => {
+        alert('Application Approved!');
+        this.loadData();
+      },
+      error: (err) => console.error('Approval failed', err)
+    });
+  }
+
+  onRejectApplication(id: number) {
+    if(!confirm('Reject this application?')) return;
+    this.adminService.rejectApplication(id).subscribe({
+      next: () => {
+        alert('Application Rejected');
+        this.loadData();
+      },
+      error: (err) => console.error('Rejection failed', err)
+    });
   }
 }
