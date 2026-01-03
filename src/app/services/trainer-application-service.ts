@@ -7,7 +7,7 @@ import { Observable } from 'rxjs';
 })
 export class TrainerApplicationService {
   private readonly http = inject(HttpClient);
-  private readonly url = '/api/trainers/apply';
+  private readonly url = '/api/applications';
 
   applyForTrainer(specialty: string): Observable<void> {
     return this.http.post<void>(this.url, { specialty });
