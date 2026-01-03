@@ -1,17 +1,19 @@
-import { Component, EventEmitter, inject, Input, Output, signal } from '@angular/core';
+import {Component, computed, EventEmitter, inject, Input, Output, signal} from '@angular/core';
 import { DatePipe, NgClass } from '@angular/common';
 import { BookingPersonalData } from '../../../interfaces/booking-interface';
 import { BookingService } from '../../../services/booking-service';
+import {BookingTrainerReview} from '../booking-trainer-review/booking-trainer-review';
 
 @Component({
   selector: 'app-booking-details-user',
   standalone: true,
-  imports: [DatePipe, NgClass],
+  imports: [DatePipe, NgClass, BookingTrainerReview],
   templateUrl: 'booking-details-user.html'
 })
 export class BookingDetailsUser {
   @Input({ required: true }) booking!: BookingPersonalData;
   @Output() eventSuccess = new EventEmitter<number>();
+  @Output() leaveReview = new EventEmitter<number>();
 
   private readonly bookingService = inject(BookingService);
 
@@ -19,6 +21,7 @@ export class BookingDetailsUser {
   isCancelling = signal(false);
   errorMessage = signal<string | null>(null);
   isCancelled = signal(false);
+  isReviewOpen = signal(false)
 
   handleCancelClick() {
     if (this.errorMessage()) {
@@ -33,6 +36,19 @@ export class BookingDetailsUser {
 
     this.performCancel();
   }
+
+  canLeaveReview = computed(() => {
+    if (!this.booking?.date) return false;
+
+    const bookingDate = new Date(this.booking.date);
+    const now = new Date();
+
+    return bookingDate < now && !this.isCancelled();
+  });
+  handleLeaveReview() {
+    this.isReviewOpen.set(true)
+  }
+
 
   performCancel() {
     this.isCancelling.set(true);
