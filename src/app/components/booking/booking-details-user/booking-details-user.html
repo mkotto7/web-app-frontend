@@ -67,7 +67,7 @@ flex flex-col h-full">
         @if (isReviewOpen()) {
           <app-booking-trainer-review
             [trainerId]="booking.trainerId"
-            (close)="isReviewOpen.set(false)">
+            (closeForm)="isReviewOpen.set(false)">
           </app-booking-trainer-review>
         }
 

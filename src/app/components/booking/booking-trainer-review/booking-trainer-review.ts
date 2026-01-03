@@ -15,7 +15,7 @@ import {TrainerReviewInfo} from '../../../interfaces/trainer-review-interface';
 })
 export class BookingTrainerReview {
   @Input({ required: true }) trainerId!: number;
-  @Output() close = new EventEmitter<void>();
+  @Output() closeForm = new EventEmitter<void>();
 
   private readonly fb = inject(FormBuilder);
   private readonly reviewService = inject(TrainerReviewService);
@@ -46,7 +46,7 @@ export class BookingTrainerReview {
         this.isSubmitting = false;
         this.submitSuccess = true;
         this.reviewForm.reset({ rating: 0, comment: '' });
-        this.close.emit()
+        this.closeForm.emit()
       },
       error: (err) => {
         this.isSubmitting = false;
@@ -56,6 +56,6 @@ export class BookingTrainerReview {
     });
   }
   cancel() {
-    this.close.emit();
+    this.closeForm.emit();
   }
 }
