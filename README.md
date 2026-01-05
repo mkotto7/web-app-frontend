@@ -9,6 +9,19 @@ In order to run and build the application, you need the following:
 - npm 10 or higher
 - Angular CLI
 
+## Used technologies
+
+* Spring Boot
+* Angular
+* Tailwind CSS
+* Docker
+* Docker Compose
+* PostgreSQL
+* Liquibase
+* JPA
+* Lombok
+* Mapstruct
+
 ## Installation
 1. Clone the project repository.
 ```sh
