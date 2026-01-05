@@ -7,7 +7,6 @@ import {AuthService} from '../../../services/auth.service';
 import {Router} from '@angular/router';
 import {UserProfileEditView} from '../../user/user-profile-view/user-profile-edit-view/user-profile-edit-view';
 import {BookingService} from '../../../services/booking-service';
-import {DatePipe, NgClass} from '@angular/common';
 import {HttpErrorResponse} from '@angular/common/http';
 import {BookingDetailsPersonal} from '../../booking/booking-details-personal/booking-details-personal';
 
