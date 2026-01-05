@@ -15,18 +15,18 @@ import {TrainerProfileReviews} from '../trainer-profile-reviews/trainer-profile-
 })
 export class TrainerBookingsView implements OnInit {
   bookingService: BookingService = inject(BookingService);
-  trainerId: number | null = null;
+  trainerId: string | null = null;
   bookings: BookingPublicData[] | null = null;
 
   constructor(private readonly route: ActivatedRoute) {}
 
   ngOnInit() {
-    this.trainerId = Number(this.route.snapshot.paramMap.get("trainerId"));
+    this.trainerId = String(this.route.snapshot.paramMap.get("username"));
     this.loadBookings(this.trainerId);
   }
 
-  loadBookings(id: number) {
-    this.bookingService.getBookings(id).subscribe({
+  loadBookings(username: string) {
+    this.bookingService.getBookingsOfTrainer(username).subscribe({
       next: (data) => this.bookings = data,
       error: (err) => console.error("Failed to load bookings", err)
     });

@@ -25,6 +25,6 @@ export class TrainerDetails implements OnChanges {
   }
 
   goToBookings() {
-    this.router.navigate(['/bookings', this.trainerDetails.trainerId])
+    this.router.navigate(['/bookings', this.trainerDetails.username])
   }
 }

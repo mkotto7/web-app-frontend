@@ -39,9 +39,7 @@ export class TrainerView implements OnInit {
         },
       });
   }
-  trainerTrackBy(index: number, trainer: TrainerDetailsInfo) {
-    return trainer.trainerId;
-  }
+
 
   onSearchChange(): void {
     this.page = 0;
