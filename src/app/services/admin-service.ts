@@ -10,7 +10,7 @@ import {
   AdminGymDto,
   AdminTrainerDto,
   AdminReviewDto,
-  AdminUserDto
+  AdminUserDto, TrainerApplicationDto
 } from '../interfaces/admin-interface';
 
 @Injectable({
@@ -83,5 +83,17 @@ export class AdminService {
 
   deleteUser(id: number): Observable<any> {
     return this.http.delete(`${this.baseUrl}/users/${id}`);
+  }
+
+  getPendingApplications(): Observable<TrainerApplicationDto[]> {
+    return this.http.get<TrainerApplicationDto[]>(`${this.baseUrl}/admin/applications`);
+  }
+
+  approveApplication(id: number): Observable<any> {
+    return this.http.post(`${this.baseUrl}/admin/applications/${id}/approve`, {});
+  }
+
+  rejectApplication(id: number): Observable<any> {
+    return this.http.post(`${this.baseUrl}/admin/applications/${id}/reject`, {});
   }
 }

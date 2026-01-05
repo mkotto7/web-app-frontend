@@ -46,3 +46,11 @@ export interface AdminUserDto {
   email: string;
   isTrainer: boolean;
 }
+
+export interface TrainerApplicationDto {
+  id: number;
+  userId: number;
+  username: string;
+  email: string;
+  specialty: string;
+}
