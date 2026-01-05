@@ -5,7 +5,8 @@ import {Router} from '@angular/router';
 
 @Component({
   selector: 'app-trainer-details',
-  imports: [],
+  imports: [
+  ],
   templateUrl: './trainer-details.html',
 })
 export class TrainerDetails implements OnChanges {

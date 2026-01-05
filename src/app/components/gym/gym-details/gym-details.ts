@@ -2,7 +2,7 @@ import {Component, inject, OnInit} from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import {GymLocationInfo} from '../../../interfaces/gym-location-interface';
 import {GymService} from '../../../services/gym-service';
-import { ReviewService } from '../../../services/review-service';
+import { GymReviewService } from '../../../services/gym-review-service';
 import {
   FormBuilder,
   FormGroup,
@@ -23,7 +23,7 @@ import { CommonModule } from '@angular/common';
 export class GymDetails implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly gymService = inject(GymService);
-  private readonly reviewService = inject(ReviewService);
+  private readonly reviewService = inject(GymReviewService);
   private readonly fb = inject(FormBuilder)
 
   gymLocation?: GymLocationInfo;

@@ -90,10 +90,10 @@ export class AdminService {
   }
 
   approveApplication(id: number): Observable<any> {
-    return this.http.post(`${this.baseUrl}/admin/applications/${id}/approve`, {});
+    return this.http.post(`${this.baseUrl}/admin/applications/${id}`, {});
   }
 
   rejectApplication(id: number): Observable<any> {
-    return this.http.post(`${this.baseUrl}/admin/applications/${id}/reject`, {});
+    return this.http.delete(`${this.baseUrl}/admin/applications/${id}`, {});
   }
 }

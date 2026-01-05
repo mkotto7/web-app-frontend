@@ -16,4 +16,5 @@ export interface BookingPersonalData {
   trainerName: string;
   date: string;
   type: string;
+  trainerId: number;
 }

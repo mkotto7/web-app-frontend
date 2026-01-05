@@ -6,7 +6,7 @@ import { GymReviewRequestInfo, GymReviewResponseInfo } from '../interfaces/gym-r
 @Injectable({
   providedIn: 'root'
 })
-export class ReviewService {
+export class GymReviewService {
   private readonly http = inject(HttpClient);
   private readonly apiUrl = '/api/gyms';
 

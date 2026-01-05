@@ -1,0 +1,67 @@
+<div class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center">
+
+  <form
+    [formGroup]="reviewForm"
+    (ngSubmit)="submit()"
+    class="bg-white rounded-2xl p-6 w-[90%] max-w-md shadow-xl">
+
+    <h2 class="text-xl font-bold mb-4">Leave a review</h2>
+
+    <div class="flex gap-2 mb-4">
+      @for (star of [1,2,3,4,5]; track star) {
+        <button
+          type="button"
+          class="text-2xl"
+          [class.text-yellow-400]="reviewForm.value.rating! >= star"
+          [class.text-gray-300]="reviewForm.value.rating! < star"
+          (click)="reviewForm.patchValue({ rating: star })">
+          ★
+        </button>
+      }
+    </div>
+
+    @if (reviewForm.controls.rating.invalid && reviewForm.touched) {
+      <p class="text-xs text-rose-600 mb-2">
+        Please select a rating
+      </p>
+    }
+
+    <textarea
+      formControlName="comment"
+      rows="4"
+      placeholder="Write your review..."
+      class="w-full border rounded-lg p-3 text-sm mb-2
+             focus:outline-none focus:ring">
+    </textarea>
+
+    @if (reviewForm.controls.comment.invalid && reviewForm.touched) {
+      <p class="text-xs text-rose-600 mb-2">
+        Comment must be at least 5 characters
+      </p>
+    }
+
+    @if (submitError) {
+      <div class="text-xs text-rose-600 mb-2">
+        {{ submitError }}
+      </div>
+    }
+
+    @if (submitSuccess) {
+      <div class="text-xs text-emerald-600 mb-2">
+        Review submitted successfully!
+      </div>
+    }
+
+    <div class="flex justify-end gap-3 mt-4">
+      <button type="button" (click)="cancel()" class="text-gray-500">Cancel</button>
+      <button
+        type="submit"
+        [disabled]="reviewForm.invalid || isSubmitting"
+        class="bg-emerald-600 text-white px-4 py-2 rounded-lg
+               font-bold disabled:opacity-50">
+        Submit
+      </button>
+
+    </div>
+  </form>
+</div>

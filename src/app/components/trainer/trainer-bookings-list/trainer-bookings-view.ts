@@ -3,11 +3,13 @@ import {ActivatedRoute} from '@angular/router';
 import {BookingService} from '../../../services/booking-service';
 import {BookingPublicData} from '../../../interfaces/booking-interface';
 import {BookingDetails} from '../../booking/booking-details-public/booking-details';
+import {TrainerProfileReviews} from '../trainer-profile-reviews/trainer-profile-reviews';
 
 @Component({
   selector: 'app-trainer-bookings-list',
   imports: [
-    BookingDetails
+    BookingDetails,
+    TrainerProfileReviews
   ],
   templateUrl: './trainer-bookings-view.html',
 })

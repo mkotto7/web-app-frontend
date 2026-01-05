@@ -1,0 +1,56 @@
+<section class="mt-12 max-w-7xl mx-auto px-4">
+  <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+
+    <h2 class="text-xl font-semibold text-gray-900 mb-6">
+      Trainer Reviews
+    </h2>
+
+    @if (reviews.length === 0) {
+      <div class="flex flex-col items-center justify-center py-16 border-2 border-dashed border-gray-200 rounded-2xl bg-gray-50">
+        <div class="bg-white p-4 rounded-full shadow-sm mb-4">
+          <svg class="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.286 3.974a1 1 0 00.95.69h4.184c.969 0 1.371 1.24.588 1.81l-3.388 2.462a1 1 0 00-.364 1.118l1.286 3.974c.3.921-.755 1.688-1.538 1.118l-3.388-2.462a1 1 0 00-1.176 0l-3.388 2.462c-.783.57-1.838-.197-1.538-1.118l1.286-3.974a1 1 0 00-.364-1.118L2.04 9.4c-.783-.57-.38-1.81.588-1.81h4.184a1 1 0 00.95-.69l1.286-3.974z" />
+          </svg>
+        </div>
+        <h3 class="text-lg font-medium text-gray-900">
+          No reviews yet
+        </h3>
+        <p class="text-gray-500 mt-1">
+          Be the first to leave a review!
+        </p>
+      </div>
+    } @else {
+
+      <div class="grid gap-6 md:grid-cols-2">
+        @for (review of reviews; track $index) {
+          <div class="bg-gray-50 border border-gray-200 rounded-2xl p-5 hover:shadow-sm transition">
+
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-semibold text-gray-900">
+                {{ review.username }}
+              </span>
+
+              <span class="text-sm text-gray-500">
+                {{ review.rating }}/5
+              </span>
+            </div>
+
+            <div class="mb-3">
+              <span class="text-yellow-500 text-lg tracking-wide">
+                {{ '★'.repeat(review.rating) }}{{ '☆'.repeat(5 - review.rating) }}
+              </span>
+            </div>
+
+            <p class="text-gray-700 leading-relaxed">
+              {{ review.comment }}
+            </p>
+
+          </div>
+        }
+      </div>
+
+    }
+
+  </div>
+</section>
