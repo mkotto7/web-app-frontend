@@ -3,3 +3,9 @@ export interface TrainerReviewInfo {
   rating: number;
   comment: string;
 }
+export interface TrainerReviewResponseDto {
+  username: string;
+  rating: number;
+  comment: string;
+}
+

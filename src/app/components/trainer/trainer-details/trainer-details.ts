@@ -2,10 +2,12 @@ import {Component, inject, Input, OnChanges} from '@angular/core';
 import { TrainerDetailsInfo } from '../../../interfaces/trainer-details-interface'
 import { UserService } from '../../../services/user-service';
 import {Router} from '@angular/router';
+import {TrainerProfileReviews} from '../trainer-profile-reviews/trainer-profile-reviews';
 
 @Component({
   selector: 'app-trainer-details',
-  imports: [],
+  imports: [
+  ],
   templateUrl: './trainer-details.html',
 })
 export class TrainerDetails implements OnChanges {

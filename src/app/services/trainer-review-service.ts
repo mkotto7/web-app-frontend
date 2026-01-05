@@ -1,6 +1,6 @@
 import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
-import {TrainerReviewInfo} from '../interfaces/trainer-review-interface';
+import {TrainerReviewInfo, TrainerReviewResponseDto} from '../interfaces/trainer-review-interface';
 import {Observable} from 'rxjs';
 
 @Injectable({
@@ -14,4 +14,9 @@ export class TrainerReviewService {
     return this.http.post(`${this.apiUrl}/reviews`, reviewData)
   }
 
+  fetchTrainerReviews(trainerId: number): Observable<TrainerReviewResponseDto[]> {
+    return this.http.get<TrainerReviewResponseDto[]>(`${this.apiUrl}/${trainerId}/reviews`)
+  }
+
 }
+
