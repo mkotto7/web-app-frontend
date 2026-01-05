@@ -1,16 +1,18 @@
 import {Routes} from '@angular/router';
 import {roleGuard} from './guards/role-guard';
-import {GymView} from './components/gym-view/gym-view';
-import {GymDetails} from './components/gym-details/gym-details';
-import {UserProfileView} from './components/user-profile-view/user-profile-view';
-import {LoginView} from './components/login-view/login-view';
-import {Register} from './components/register/register';
-import {MembershipView} from './components/membership-view/membership-view';
-import {TrainerView} from './components/trainer-view/trainer-view';
-import {TrainerProfile} from './components/trainer-profile/trainer-profile';
-import {AdminView} from './components/admin-view/admin-view';
-import {FrontPage} from './components/front-page/front-page';
+import {GymView} from './components/gym/gym-list/gym-view';
+import {GymDetails} from './components/gym/gym-details/gym-details';
+import {UserProfileView} from './components/user/user-profile-view/user-profile-view';
+import {LoginView} from './components/user/login/login-view';
+import {Register} from './components/user/register/register';
+import {MembershipView} from './components/general/membership/membership-view';
+import {TrainerView} from './components/trainer/trainer-view/trainer-view';
+import {TrainerProfile} from './components/trainer/trainer-profile/trainer-profile';
+import {AdminView} from './components/admin/admin-view';
+import {FrontPage} from './components/general/home-page/front-page';
 import {authGuard} from './guards/auth.guard';
+import {TrainerBookingsView} from './components/trainer/trainer-bookings-list/trainer-bookings-view';
+import {UserBookingsView} from './components/user/user-bookings-view/user-bookings-view';
 
 
 const routeConfig: Routes = [
@@ -54,6 +56,12 @@ const routeConfig: Routes = [
     canActivate: [authGuard]
   },
   {
+    path: 'bookings/:trainerId',
+    component: TrainerBookingsView,
+    title: 'Bookings',
+    canActivate: [authGuard]
+  },
+  {
     path: 'profile',
     component: UserProfileView,
     title: 'Profile',
@@ -63,7 +71,16 @@ const routeConfig: Routes = [
     canActivate: [roleGuard]
   },
   {
-    path: 'trainer',
+    path: 'me/bookings',
+    component: UserBookingsView,
+    title: 'My bookings',
+    data: {
+      roles: ['ROLE_USER', 'ROLE_TRAINER']
+    },
+    canActivate: [roleGuard]
+  },
+  {
+    path: 'me/trainer',
     component: TrainerProfile,
     title: 'Trainer profile',
     data: {

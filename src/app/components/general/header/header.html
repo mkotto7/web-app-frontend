@@ -1,0 +1,82 @@
+<div
+  id="container"
+  class="flex justify-between items-center px-6 py-3 bg-white shadow-md sticky top-0 z-50"
+>
+  <a
+    id="logo"
+    [routerLink]="['/']"
+    class="text-2xl font-bold text-indigo-500 hover:text-indigo-700 transition-colors"
+  >
+    MuscleGym
+  </a>
+
+  <div id="pages" class="hidden md:flex space-x-6 items-center">
+    @if (auth.isTrainer && auth.isLoggedIn) {
+      <div
+        class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
+        [routerLink]="['/admin']"
+      >
+        Admin Board
+      </div>
+    }
+    @if (auth.isLoggedIn) {
+      <div
+        class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
+        [routerLink]="['/gyms']"
+      >
+        Gyms
+      </div>
+      <div
+        class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
+        [routerLink]="['/trainers']"
+      >
+        Trainers
+      </div>
+      <div
+        class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
+        [routerLink]="['/membership']"
+      >
+        Membership
+      </div>
+      <div
+        class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
+        [routerLink]="['/me/bookings']"
+      >
+        Bookings
+      </div>
+      @if (auth.isTrainer) {
+        <div
+          class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
+          [routerLink]="['/me/trainer']"
+        >
+          Trainer Profile
+        </div>
+      }
+      @else {
+        <div
+          class="cursor-pointer text-gray-700 hover:text-indigo-600 transition-colors"
+          [routerLink]="['/profile']"
+        >
+          Profile
+        </div>
+      }
+    } @else {
+      <div class="flex space-x-4">
+        <div
+          class="cursor-pointer px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-800
+          font-medium rounded-lg transition-colors"
+          [routerLink]="['/login']"
+        >
+          Login
+        </div>
+        <div
+          class="cursor-pointer px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg
+           transition-colors"
+          [routerLink]="['/register']"
+        >
+          Register
+        </div>
+      </div>
+    }
+  </div>
+</div>

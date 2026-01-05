@@ -1,0 +1,73 @@
+<div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-all
+flex flex-col h-full">
+
+  <div [ngClass]="isConfirming() ? 'bg-rose-500' : 'bg-indigo-600'"
+       class="p-4 text-white transition-colors duration-300 shrink-0">
+    <div class="text-xs uppercase opacity-80 font-bold tracking-widest mb-1">
+      {{ booking.date | date: 'EEEE' }}
+    </div>
+    <div class="text-2xl font-bold">{{ booking.date | date: 'h:mm a' }}</div>
+    <div class="text-sm opacity-90">{{ booking.date | date: 'MMMM d, y' }}</div>
+  </div>
+
+  <div class="p-6 flex flex-col flex-1">
+    <div class="flex-1">
+      <div class="mb-4">
+        <span class="bg-indigo-50 text-indigo-700 text-xs font-bold px-2 py-1 rounded uppercase tracking-wider">
+          {{ booking.type || 'Standard' }}
+        </span>
+      </div>
+
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center
+        text-indigo-600 font-bold border border-gray-200">
+          {{ booking.trainerName[0] }}
+        </div>
+        <div>
+          <p class="text-[12px] text-gray-400 uppercase font-bold tracking-tighter">Trainer</p>
+          <p class="text-gray-800 font-semibold leading-tight">{{ booking.trainerName }}</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col justify-end h-[100px] mt-auto">
+
+      @if (errorMessage()) {
+        <div class="text-[11px] text-rose-600 bg-rose-50 p-2 rounded-lg border border-rose-100 mb-1 animate-shake">
+          {{ errorMessage() }}
+        </div>
+        <button (click)="resetState()" class="text-xs text-gray-500 underline mb-2 cursor-pointer">Try again</button>
+      }
+
+      @if (isConfirming() && !errorMessage() && !isCancelled()) {
+        <button (click)="isConfirming.set(false)" class="cursor-pointer w-full text-base
+        text-gray-400 hover:text-gray-600 underline mb-2">
+          Keep this booking
+        </button>
+      }
+
+      <button
+        (click)="handleCancelClick()"
+        [disabled]="isCancelling() || isCancelled()"
+        [ngClass]="{
+          'bg-rose-600 text-white border-rose-600': isConfirming() || errorMessage(),
+          'bg-white text-rose-600 border-rose-200 hover:bg-rose-50': !isConfirming() && !errorMessage()
+        }"
+        class="cursor-pointer w-full py-3 border rounded-xl font-bold transition-all flex items-center
+        justify-center gap-2 shrink-0">
+
+        @if (isCancelling()) {
+          <div class="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+        } @else if (isCancelled()) {
+          Cancelled!
+        } @else if (errorMessage()) {
+          Close
+        } @else if (isConfirming()) {
+          Confirm Cancelling
+        } @else {
+          Cancel Booking
+        }
+      </button>
+    </div>
+  </div>
+</div>

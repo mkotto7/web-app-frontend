@@ -1,0 +1,79 @@
+<section
+  [ngClass]="{
+    'bg-indigo-50 border-indigo-200': booking.username && !isDeleted,
+    'bg-white border-gray-100': !booking.username && !isDeleted,
+    'bg-emerald-50 border-emerald-300': isDeleted,
+    'opacity-60': isDeleting
+  }"
+  class="relative p-4 border rounded-xl shadow-sm hover:shadow-md transition-all
+  flex flex-col justify-between h-full min-h-[180px]">
+
+  @if (isDeleted) {
+    <div class="absolute inset-0 bg-emerald-50/90 rounded-xl z-10
+    flex flex-col items-center justify-center text-emerald-700 animate-fade-in">
+      <svg class="w-8 h-8 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+      </svg>
+      <span class="font-bold">Deleted!</span>
+    </div>
+  }
+
+  <div>
+    <div class="flex justify-between items-start mb-3">
+      <span class="text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-widest"
+            [ngClass]="booking.username ? 'bg-slate-500 text-white' : 'bg-emerald-100 text-emerald-700'">
+        {{ booking.username ? 'Booked' : 'Available' }}
+      </span>
+    </div>
+
+    <div class="min-h-[1.5rem] mb-2">
+      @if (booking.username) {
+        <p class="text-sm">
+          <strong class="text-gray-600">Client:</strong> {{ booking.username }}
+        </p>
+      } @else {
+        <p class="text-sm text-gray-300 italic">No client</p>
+      }
+    </div>
+
+    <div class="space-y-1">
+      <p class="text-sm font-medium text-gray-800">
+        {{ booking.date | date: 'MMM d, y' }}
+      </p>
+      <p class="text-lg font-bold text-gray-900 mb-2">
+        {{ booking.date | date: 'h:mm a' }}
+      </p>
+
+      <span class="inline-block bg-blue-600 text-white text-[10px] px-2 py-0.5
+      rounded font-bold uppercase tracking-widest">
+        {{ booking.type || 'Standard' }}
+      </span>
+    </div>
+  </div>
+
+  @if (errorMessage) {
+    <div class="absolute bottom-12 right-4 left-4 text-[10px]
+    text-red-600 bg-red-50 p-1 rounded border border-red-100 animate-shake">
+      {{ errorMessage }}
+    </div>
+  }
+
+  @if (!isDeleted) {
+    <button
+      (click)="onDelete(booking.id)"
+      [disabled]="isDeleting || booking.username"
+      class="absolute bottom-3 right-3 p-2 text-gray-400 hover:text-red-600
+      hover:bg-red-50 rounded-lg transition-colors cursor-pointer disabled:opacity-30"
+      title="Delete Session">
+      @if (isDeleting) {
+        <div class="w-5 h-5 border-2 border-gray-300 border-t-indigo-600 rounded-full animate-spin"></div>
+      } @else {
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0
+          0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16">
+          </path>
+        </svg>
+      }
+    </button>
+  }
+</section>

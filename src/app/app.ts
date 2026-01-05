@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import {Header} from './components/header/header';
-import {Footer} from './components/footer/footer';
+import {Header} from './components/general/header/header';
+import {Footer} from './components/general/footer/footer';
 import {RouterModule} from '@angular/router';
 
 @Component({
