@@ -31,10 +31,9 @@ export class BookingDetails {
         this.isBooked = true;
         setTimeout(() => { this.eventSuccess.emit(id) }, 2900);
       },
-      error: (err) => {
-        const errorBody = err.error as HttpErrorResponse;
-        this.errorMessage = errorBody.message || "Failed to book session.";
+      error: (err: HttpErrorResponse) => {
         this.isBooking = false;
+        this.errorMessage = err.error.message || "Failed to book session.";
       }
     });
   }

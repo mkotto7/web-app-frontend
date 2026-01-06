@@ -29,10 +29,9 @@ export class BookingDetailsPersonal {
         this.isDeleted = true;
         setTimeout(() => { this.eventSuccess.emit(id); }, 2900)
       },
-      error: (err) => {
+      error: (err: HttpErrorResponse) => {
         this.isDeleting = false;
-        const errorBody = err.error as HttpErrorResponse;
-        this.errorMessage = errorBody.message || "Failed to delete booking.";
+        this.errorMessage = err.error.message || "Failed to delete booking.";
       }
     })
   }
