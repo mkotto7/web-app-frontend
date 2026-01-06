@@ -33,11 +33,7 @@ export class BookingDetails {
       },
       error: (err: HttpErrorResponse) => {
         this.isBooking = false;
-        if (err.error?.message) {
-          this.errorMessage = err.error.message
-        } else {
-          this.errorMessage = "Failed to book session.";
-        }
+        this.errorMessage = err.error.message || "Failed to book session.";
       }
     });
   }

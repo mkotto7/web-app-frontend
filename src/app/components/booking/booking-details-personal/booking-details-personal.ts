@@ -31,11 +31,7 @@ export class BookingDetailsPersonal {
       },
       error: (err: HttpErrorResponse) => {
         this.isDeleting = false;
-        if (err.error?.message) {
-          this.errorMessage = err.error.message;
-        } else {
-          this.errorMessage = "Failed to delete booking.";
-        }
+        this.errorMessage = err.error.message || "Failed to delete booking.";
       }
     })
   }

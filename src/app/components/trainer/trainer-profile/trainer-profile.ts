@@ -82,11 +82,7 @@ export class TrainerProfile implements OnInit{
       },
       error: (err: HttpErrorResponse) => {
         this.isSubmitting.set(false);
-        if (err.error?.message) {
-          this.bookingError.set(err.error.message);
-        } else {
-          this.bookingError.set("Failed to create booking.");
-        }
+        this.bookingError.set(err.error?.message || "Failed to create booking.");
       },
     });
   }

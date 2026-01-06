@@ -56,11 +56,7 @@ export class LoginView implements OnInit {
       },
       error: (err: HttpErrorResponse) => {
         this.loginFailed = true;
-        if (err.error?.message) {
-          this.errorMessage = err.error.message;
-        } else {
-          this.errorMessage = "Login failed, please try again.";
-        }
+        this.errorMessage = err.error?.message || "Login failed, please try again.";
       }
     });
   }

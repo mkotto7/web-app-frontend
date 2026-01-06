@@ -67,11 +67,7 @@ export class Register implements OnInit {
       },
       error: (err: HttpErrorResponse) => {
         this.registrationFailed = true;
-        if (err.error?.message) {
-          this.errorMessage = err.error.message;
-        } else {
-          this.errorMessage = "Registration failed, please try again."
-        }
+        this.errorMessage = err.error.message || "Registration failed, please try again."
       }
     });
   }

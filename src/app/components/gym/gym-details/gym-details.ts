@@ -11,6 +11,7 @@ import {
 } from '@angular/forms';
 import { GymReviewResponseInfo, GymReviewRequestInfo } from '../../../interfaces/gym-review-interface';
 import { CommonModule } from '@angular/common';
+import {HttpErrorResponse} from '@angular/common/http';
 @Component({
   selector: 'app-gym-details',
   standalone: true,
@@ -31,6 +32,12 @@ export class GymDetails implements OnInit {
 
   reviews: GymReviewResponseInfo[] = [];
   reviewForm: FormGroup;
+  errorMessage: string | null = null;
+  isJoining: boolean = false;
+  joinSuccess: boolean | null = null;
+  isSubmittingReview: boolean = false;
+  reviewSuccess: boolean | null = null;
+  reviewErrorMessage: string | null = null;
 
   constructor() {
     this.reviewForm = this.fb.group({
@@ -63,7 +70,15 @@ export class GymDetails implements OnInit {
   joinGym(): void {
     if (!this.gymLocation) return;
     this.gymService.joinGym(this.gymLocation.id).subscribe({
-      next: () => alert("success"), error: err => console.error("fail")
+      next: () => {
+        this.isJoining = false;
+        this.joinSuccess = true;
+        setTimeout(() => (this.joinSuccess = false), 3000);
+      },
+      error: (err: HttpErrorResponse) => {
+        this.isJoining = false;
+        this.errorMessage = err.error.message || "Failed to join this gym. Please try again.";
+      }
     })
   }
 
@@ -93,13 +108,14 @@ export class GymDetails implements OnInit {
 
     this.reviewService.createGymReview(reviewData).subscribe({
       next: () => {
-        alert('Review submitted successfully!');
+        this.isSubmittingReview = false;
+        this.reviewSuccess = true;
         this.reviewForm.reset();
         this.loadReviews();
       },
-      error: (err: any) => {
-        console.error('Failed to submit review:', err);
-        alert('Failed to submit review. Please try again.');
+      error: (err: HttpErrorResponse) => {
+        this.isSubmittingReview = false;
+        this.reviewErrorMessage = err.error?.message || 'Failed to submit review.';
       },
     });
   }

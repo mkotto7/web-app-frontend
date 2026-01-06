@@ -1,12 +1,9 @@
 <section
-  class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-6 mb-6 max-w-3xl mx-auto flex flex-col md:flex-row items-center gap-6"
+  class="bg-white rounded-2xl shadow-md hover:shadow-xl transition-shadow
+  duration-300 p-6 mb-6 max-w-3xl mx-auto flex flex-col md:flex-row items-center gap-6"
 >
   <div class="flex-shrink-0 w-full md:w-64">
-    <img
-      [src]="gymImageUrl"
-      alt="Gym"
-      class="w-full h-48 object-cover rounded-xl shadow-sm"
-    />
+    <img [src]="gymImageUrl" alt="Gym" class="w-full h-48 object-cover rounded-xl shadow-sm" />
   </div>
 
   <div class="flex-1 text-center md:text-left">
@@ -15,20 +12,33 @@
     </h2>
 
     <p class="text-gray-600 mb-4 text-base">
-      Rating:
-      <span class="font-medium text-gray-800">
-        {{ gymLocation?.rating || 'N/A' }}
-      </span>
+      Rating: <span class="font-medium text-gray-800">{{ gymLocation?.rating || 'N/A' }}</span>
     </p>
 
-    <button
-      (click)="joinGym()"
-      class="cursor-pointer mt-2 inline-flex items-center justify-center w-full md:w-auto bg-indigo-600 text-white
-      px-6 py-2.5 rounded-full font-semibold shadow-sm hover:bg-indigo-700 hover:shadow-md transition-all duration-300
-      focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2"
-    >
-      <span>Join Now</span>
-    </button>
+    <div class="flex flex-col gap-2">
+      @if (errorMessage) {
+        <div class="text-sm text-red-600 bg-red-50 p-2 rounded border border-red-100 mb-2">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <button
+        (click)="joinGym()"
+        [disabled]="isJoining || joinSuccess"
+        [ngClass]="joinSuccess ? 'bg-green-600' : 'bg-indigo-600 hover:bg-indigo-700'"
+        class="cursor-pointer inline-flex items-center justify-center w-full md:w-auto text-white
+        px-6 py-2.5 rounded-full font-semibold shadow-sm transition-all duration-300
+        focus:outline-none focus:ring-2 focus:ring-indigo-400 disabled:opacity-80 disabled:cursor-not-allowed"
+      >
+        @if (isJoining) {
+          <span class="animate-pulse">Processing...</span>
+        } @else if (joinSuccess) {
+          <span>Joined!</span>
+        } @else {
+          <span>Join Now</span>
+        }
+      </button>
+    </div>
   </div>
 </section>
 
@@ -48,7 +58,8 @@
           formControlName="rating"
           min="1"
           max="5"
-          class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+          class="w-full px-4 py-2 border border-gray-300 rounded-lg shadow-sm
+          focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
         />
 
         @if (reviewForm.get('rating')?.invalid && reviewForm.get('rating')?.touched) {
@@ -77,15 +88,34 @@
         }
       </div>
 
-      <button
-        type="submit"
-        [disabled]="reviewForm.invalid"
-        class="cursor-pointer w-full bg-indigo-600 text-white px-6 py-2.5 rounded-lg font-semibold shadow-sm
+      <div class="mb-4">
+        @if (reviewSuccess) {
+          <div class="text-base text-green-700 font-medium bg-green-50 p-3
+          rounded border border-green-100 mb-4 flex items-center gap-2">
+            Review submitted successfully!
+          </div>
+        }
+
+        @if (reviewErrorMessage) {
+          <div class="text-base text-red-600 font-medium bg-red-50 p-3 rounded border border-red-100 mb-4">
+            {{ reviewErrorMessage }}
+          </div>
+        }
+
+        <button
+          type="submit"
+          [disabled]="reviewForm.invalid || isSubmittingReview"
+          class="cursor-pointer w-full bg-indigo-600 text-white px-6 py-2.5 rounded-lg font-semibold shadow-sm
         hover:bg-indigo-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-indigo-400
-        focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed"
-      >
-        Submit Review
-      </button>
+        disabled:bg-indigo-300 disabled:cursor-not-allowed"
+        >
+          @if (isSubmittingReview) {
+            <span class="animate-pulse">Submitting...</span>
+          } @else {
+            Submit Review
+          }
+        </button>
+      </div>
     </form>
   </section>
 
