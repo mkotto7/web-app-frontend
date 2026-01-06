@@ -14,7 +14,7 @@ export class TrainerReviewService {
     return this.http.post(`${this.apiUrl}/reviews`, reviewData)
   }
 
-  fetchTrainerReviews(trainerId: number): Observable<TrainerReviewResponseDto[]> {
+  fetchTrainerReviews(trainerId: string): Observable<TrainerReviewResponseDto[]> {
     return this.http.get<TrainerReviewResponseDto[]>(`${this.apiUrl}/${trainerId}/reviews`)
   }
 

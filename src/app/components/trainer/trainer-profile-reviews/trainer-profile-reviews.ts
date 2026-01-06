@@ -18,7 +18,7 @@ export class TrainerProfileReviews implements  OnInit{
 
   }
   loadReviews(): void {
-    this.trainerReviewService.fetchTrainerReviews(Number(this.route.snapshot.paramMap.get("trainerId"))).subscribe({
+    this.trainerReviewService.fetchTrainerReviews(String(this.route.snapshot.paramMap.get("username"))).subscribe({
       next: (data) => {
         this.reviews = data;
       },
