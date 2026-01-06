@@ -8,7 +8,6 @@ import {JwtPayloadInterface} from '../interfaces/jwt-payload-interface';
 export class AuthService {
   private readonly authUrl = '/api/public';
   isLoggedIn = false
-  private readonly tokenKey = 'token';
   isTrainer = false;
 
   constructor(private readonly http: HttpClient) {}
@@ -37,7 +36,8 @@ export class AuthService {
     try {
       return jwtDecode<JwtPayloadInterface>(token);
     } catch (err) {
-      return null;
+      console.log(`Exception while doing something: ${err}`);
+      return null
     }
   }
 

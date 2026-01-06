@@ -26,3 +26,4 @@ export class TrainerService {
     return this.http.get<Page<TrainerDetailsInfo>>(this.url, { params });
   }
 }
+

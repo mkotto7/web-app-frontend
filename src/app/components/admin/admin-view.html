@@ -1,80 +1,81 @@
 <div class="min-h-screen bg-gray-100 p-6 font-sans">
 
-  <!-- Dashboard Section -->
   <div class="max-w-full mx-auto">
-    <div class="flex justify-between items-center mb-8 bg-white p-4 rounded-xl shadow-md">
+    <div class="flex justify-center items-center mb-8 bg-white p-4 rounded-xl shadow-md text-center">
       <h1 class="text-3xl font-bold text-gray-900">System Management Board</h1>
-      <button onclick="localStorage.removeItem('token'); window.location.href='/login';"
-              class="text-red-600 hover:text-red-800 font-medium px-4 py-2 rounded-lg border border-red-200">
-        Logout
-      </button>
     </div>
 
-    <!-- Navigation Tabs -->
     <div class="flex space-x-1 bg-white p-1 rounded-xl shadow-md mb-6 overflow-x-auto">
       <button (click)="setTab('gyms')"
-              [class]="activeTab === 'gyms' ? 'bg-blue-600 text-white shadow-lg' : 'text-gray-600 hover:bg-blue-50'"
-              class="flex-1 py-3 px-4 rounded-lg font-semibold transition-all text-center whitespace-nowrap">
+              [class]="activeTab === 'gyms' ? 'bg-indigo-600 text-white shadow-lg' : 'text-gray-600 hover:bg-indigo-50'"
+              class="cursor-pointer flex-1 py-3 px-4 rounded-lg font-semibold transition-all text-center whitespace-nowrap">
         Gyms
       </button>
       <button (click)="setTab('trainers')"
-              [class]="activeTab === 'trainers' ? 'bg-blue-600 text-white shadow-lg' : 'text-gray-600 hover:bg-blue-50'"
-              class="flex-1 py-3 px-4 rounded-lg font-semibold transition-all text-center whitespace-nowrap">
+              [class]="activeTab === 'trainers' ? 'bg-indigo-600 text-white shadow-lg' : 'text-gray-600 hover:bg-indigo-50'"
+              class="cursor-pointer flex-1 py-3 px-4 rounded-lg font-semibold transition-all text-center whitespace-nowrap">
         Trainers
       </button>
       <button (click)="setTab('reviews')"
-              [class]="activeTab === 'reviews' ? 'bg-blue-600 text-white shadow-lg' : 'text-gray-600 hover:bg-blue-50'"
-              class="flex-1 py-3 px-4 rounded-lg font-semibold transition-all text-center whitespace-nowrap">
+              [class]="activeTab === 'reviews' ? 'bg-indigo-600 text-white shadow-lg' : 'text-gray-600 hover:bg-indigo-50'"
+              class="cursor-pointer flex-1 py-3 px-4 rounded-lg font-semibold transition-all text-center whitespace-nowrap">
         Reviews
       </button>
       <button (click)="setTab('users')"
-              [class]="activeTab === 'users' ? 'bg-blue-600 text-white shadow-lg' : 'text-gray-600 hover:bg-blue-50'"
-              class="flex-1 py-3 px-4 rounded-lg font-semibold transition-all text-center whitespace-nowrap">
+              [class]="activeTab === 'users' ? 'bg-indigo-600 text-white shadow-lg' : 'text-gray-600 hover:bg-indigo-50'"
+              class="cursor-pointer flex-1 py-3 px-4 rounded-lg font-semibold transition-all text-center whitespace-nowrap">
         Users
       </button>
       <button (click)="setTab('applications')"
-              [class]="activeTab === 'applications' ? 'bg-blue-600 text-white shadow-lg' : 'text-gray-600 hover:bg-blue-50'"
-              class="flex-1 py-3 px-4 rounded-lg font-semibold transition-all text-center whitespace-nowrap">
+              [class]="activeTab === 'applications' ? 'bg-indigo-600 text-white shadow-lg' : 'text-gray-600 hover:bg-indigo-50'"
+              class="cursor-pointer flex-1 py-3 px-4 rounded-lg font-semibold transition-all text-center whitespace-nowrap">
         Applications
       </button>
     </div>
 
-    <!-- Content Area -->
     <div class="bg-white shadow-xl rounded-xl p-8 min-h-[500px]">
 
-      <!-- GYMS TAB -->
       @if (activeTab === 'gyms') {
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <!-- Forms Column -->
           <div class="space-y-8">
-            <div class="bg-blue-50 p-6 rounded-xl border-l-4 border-blue-600">
+            <div class="p-6 rounded-xl border-l-4 border-blue-600">
               <h3 class="font-bold text-xl mb-4 text-blue-800">Create New Gym</h3>
               <form [formGroup]="createGymForm" (ngSubmit)="onCreateGym()" class="space-y-4">
-                <input formControlName="location" placeholder="Gym Location" class="w-full p-3 border rounded-lg">
+                <input formControlName="location" placeholder="Gym Location"
+                       class="placeholder-gray-500 w-full p-3 border border-gray-300 rounded-lg focus:ring-2
+                   focus:ring-indigo-500 outline-none">
                 <input type="file" (change)="onFileSelected($event)" class="w-full text-sm">
-                <button type="submit" [disabled]="createGymForm.invalid" class="w-full bg-green-600 text-white py-2 rounded-lg hover:bg-green-700">Create</button>
+                <button type="submit" [disabled]="createGymForm.invalid" class="cursor-pointer w-full bg-green-600
+                text-white py-2 rounded-lg hover:bg-green-700">Create</button>
               </form>
             </div>
 
-            <div class="bg-yellow-50 p-6 rounded-xl border-l-4 border-yellow-600">
+            <div class="p-6 rounded-xl border-l-4 border-yellow-600">
               <h3 class="font-bold text-xl mb-4 text-yellow-800">Update Gym</h3>
               <form [formGroup]="updateGymForm" (ngSubmit)="onUpdateGym()" class="space-y-4">
-                <input formControlName="id" type="number" placeholder="Gym ID" class="w-full p-3 border rounded-lg">
-                <input formControlName="location" placeholder="New Location" class="w-full p-3 border rounded-lg">
-                <button type="submit" class="w-full bg-yellow-600 text-white py-2 rounded-lg hover:bg-yellow-700">Update</button>
+                <input formControlName="id" type="number" placeholder="Gym ID"
+                       class="placeholder-gray-500 w-full p-3 border border-gray-300 rounded-lg focus:ring-2
+                   focus:ring-yellow-500 outline-none">
+                <input formControlName="location" placeholder="New Location"
+                       class="placeholder-gray-500 w-full p-3 border border-gray-300 rounded-lg focus:ring-2
+                   focus:ring-yellow-500 outline-none">
+                <button type="submit" class="cursor-pointer w-full bg-yellow-600 text-white py-2
+                rounded-lg hover:bg-yellow-700">Update</button>
               </form>
             </div>
 
             <div class="bg-red-50 p-6 rounded-xl border-l-4 border-red-600">
-              <h3 class="font-bold text-xl mb-4 text-red-800">Delete Gym</h3>
+              <h3 class="font-bold text-xl mb-4 text-red-700">Delete Gym</h3>
               <div class="flex gap-2">
-                <input [(ngModel)]="deleteGymId" type="number" placeholder="ID" class="flex-1 p-3 border rounded-lg">
-                <button (click)="onDeleteGym()" class="bg-red-600 text-white px-4 rounded-lg hover:bg-red-700">Delete</button>
+                <input [(ngModel)]="deleteGymId" type="number" placeholder="ID"
+                       class="placeholder-gray-500 flex-1 p-3 border border-gray-300 rounded-lg focus:ring-2
+                   focus:ring-red-300 outline-none">
+                <button (click)="onDeleteGym()" class="cursor-pointer bg-red-600 text-white px-4
+                rounded-lg hover:bg-red-700">Delete</button>
               </div>
             </div>
           </div>
 
-          <!-- Data List Column -->
           <div class="lg:col-span-2 bg-gray-50 p-6 rounded-xl border border-gray-200 max-h-[800px] overflow-y-auto">
             <h3 class="font-bold text-xl mb-4 text-gray-800 sticky top-0 bg-gray-50 pb-2">All Gyms ({{adminGyms.length}})</h3>
             <table class="w-full text-left text-sm text-gray-600">
@@ -99,41 +100,52 @@
         </div>
       }
 
-      <!-- TRAINERS TAB -->
       @if (activeTab === 'trainers') {
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          <!-- Forms -->
           <div class="space-y-8">
-            <div class="bg-indigo-50 p-6 rounded-xl border-l-4 border-indigo-600">
+            <div class="p-6 rounded-xl border-l-4 border-indigo-600">
               <h3 class="font-bold text-xl mb-4 text-indigo-800">Create Trainer</h3>
               <form [formGroup]="createTrainerForm" (ngSubmit)="onCreateTrainer()" class="space-y-4">
-                <input formControlName="userId" type="number" placeholder="User ID" class="w-full p-3 border rounded-lg">
-                <input formControlName="specialty" placeholder="Specialty" class="w-full p-3 border rounded-lg">
-                <button type="submit" class="w-full bg-indigo-600 text-white py-2 rounded-lg">Create</button>
+                <input formControlName="userId" type="number" placeholder="User ID"
+                       class="placeholder-gray-500 w-full p-3 border border-gray-300 rounded-lg focus:ring-2
+                   focus:ring-indigo-500 outline-none">
+                <input formControlName="specialty" placeholder="Specialty"
+                       class="placeholder-gray-500 w-full p-3 border border-gray-300 rounded-lg focus:ring-2
+                   focus:ring-indigo-500 outline-none">
+                <button type="submit" class="cursor-pointer w-full bg-green-600  hover:bg-green-700
+                text-white py-2 rounded-lg">Create</button>
               </form>
             </div>
 
-            <div class="bg-yellow-50 p-6 rounded-xl border-l-4 border-yellow-600">
+            <div class="p-6 rounded-xl border-l-4 border-yellow-600">
               <h3 class="font-bold text-xl mb-4 text-yellow-800">Update Trainer</h3>
               <form [formGroup]="updateTrainerForm" (ngSubmit)="onUpdateTrainer()" class="space-y-4">
-                <input formControlName="id" type="number" placeholder="Trainer ID" class="w-full p-3 border rounded-lg">
-                <input formControlName="specialty" placeholder="New Specialty" class="w-full p-3 border rounded-lg">
-                <button type="submit" class="w-full bg-yellow-600 text-white py-2 rounded-lg">Update</button>
+                <input formControlName="id" type="number" placeholder="Trainer ID"
+                       class="placeholder-gray-500 w-full p-3 border border-gray-300 rounded-lg focus:ring-2
+                   focus:ring-yellow-500 outline-none">
+                <input formControlName="specialty" placeholder="New Specialty"
+                       class="placeholder-gray-500 w-full p-3 border border-gray-300 rounded-lg focus:ring-2
+                   focus:ring-yellow-500 outline-none">
+                <button type="submit" class="cursor-pointer w-full bg-yellow-600 hover:bg-yellow-700
+                text-white py-2 rounded-lg">Update</button>
               </form>
             </div>
 
             <div class="bg-red-50 p-6 rounded-xl border-l-4 border-red-600">
-              <h3 class="font-bold text-xl mb-4 text-red-800">Delete Trainer</h3>
+              <h3 class="font-bold text-xl mb-4 text-red-700">Delete Trainer</h3>
               <div class="flex gap-2">
-                <input [(ngModel)]="deleteTrainerId" type="number" placeholder="ID" class="flex-1 p-3 border rounded-lg">
-                <button (click)="onDeleteTrainer()" class="bg-red-600 text-white px-4 rounded-lg">Delete</button>
+                <input [(ngModel)]="deleteTrainerId" type="number" placeholder="ID"
+                       class="placeholder-gray-500 flex-1 p-3 border border-gray-500 rounded-lg focus:ring-2
+                   focus:ring-red-300 outline-none">
+                <button (click)="onDeleteTrainer()" class="cursor-pointer bg-red-600 hover:bg-red-700
+                text-white px-4 rounded-lg">Delete</button>
               </div>
             </div>
           </div>
 
-          <!-- Data List -->
           <div class="lg:col-span-2 bg-gray-50 p-6 rounded-xl border border-gray-200 max-h-[800px] overflow-y-auto">
-            <h3 class="font-bold text-xl mb-4 text-gray-800 sticky top-0 bg-gray-50 pb-2">All Trainers ({{adminTrainers.length}})</h3>
+            <h3 class="font-bold text-xl mb-4 text-gray-800 sticky top-0 bg-gray-50 pb-2">
+              All Trainers ({{adminTrainers.length}})</h3>
             <table class="w-full text-left text-sm text-gray-600">
               <thead class="bg-gray-200 text-gray-700 uppercase">
               <tr>
@@ -156,68 +168,116 @@
         </div>
       }
 
-      <!-- REVIEWS TAB -->
       @if (activeTab === 'reviews') {
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <!-- Gym Reviews -->
-          <div class="space-y-4">
-            <div class="bg-white border rounded-xl p-4 shadow-sm">
-              <h3 class="font-bold text-lg text-blue-800 border-b pb-2 mb-2">Gym Reviews ({{adminGymReviews.length}})</h3>
-              <div class="flex gap-2 mb-4 p-2 bg-red-50 rounded border border-red-100">
-                <input [(ngModel)]="deleteGymReviewId" type="number" placeholder="Review ID to Delete" class="flex-1 p-2 border rounded text-sm">
-                <button (click)="onDeleteGymReview()" class="bg-red-600 text-white px-3 rounded text-sm">Delete</button>
+
+          <div class="space-y-6">
+            <div class="bg-red-50 p-6 rounded-xl border-l-4 border-red-600 shadow-sm">
+              <h3 class="font-bold text-xl mb-4 text-red-700">Delete Gym Review</h3>
+              <div class="flex gap-2">
+                <input [(ngModel)]="deleteGymReviewId" type="number" placeholder="Review ID"
+                       class="placeholder-gray-500 flex-1 p-3 border border-gray-300 rounded-lg
+                       focus:ring-2 focus:ring-red-300 outline-none bg-white">
+                <button (click)="onDeleteGymReview()" class="cursor-pointer bg-red-600
+                text-white px-6 rounded-lg hover:bg-red-700 transition-colors font-semibold">
+                  Delete
+                </button>
               </div>
-              <div class="max-h-[500px] overflow-y-auto space-y-2">
+            </div>
+
+            <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 max-h-[650px] overflow-y-auto">
+              <h3 class="font-bold text-lg mb-4 text-gray-800 sticky top-0
+              bg-gray-50 pb-2 flex justify-between items-center border-b">
+                Gym Reviews ({{adminGymReviews.length}})
+              </h3>
+
+              <div class="space-y-2">
                 @for (review of adminGymReviews; track review.id) {
-                  <div class="p-3 bg-gray-50 border rounded text-sm">
-                    <div class="flex justify-between">
-                      <span class="font-bold text-gray-900">ID: {{review.id}}</span>
-                      <span class="text-xs text-gray-500">By: {{review.authorUsername}}</span>
+                  <div class="bg-white p-3 rounded-lg border border-gray-200 shadow-sm
+                  hover:border-blue-400 transition-all">
+                    <div class="flex justify-between items-center mb-2 text-xs">
+                      <div class="flex items-center gap-3">
+                        <span class="text-yellow-600 font-bold">★ {{review.rating}}/5</span>
+                        <span class="text-gray-900 font-bold">{{review.authorUsername}}</span>
+                      </div>
+                      <div class="flex items-center gap-3 text-gray-500 font-mono">
+                        <span>Gym: #{{review.entityId}}</span>
+                        <span class="bg-gray-100 px-1.5 py-0.5 rounded border text-[10px]">ID: {{review.id}}</span>
+                      </div>
                     </div>
-                    <p class="text-gray-700 mt-1">"{{review.reviewText}}" <span class="font-bold text-blue-600">({{review.rating}}/5)</span></p>
-                    <p class="text-xs text-gray-400 mt-1">Gym ID: {{review.entityId}}</p>
+
+                    <p class="text-gray-600 text-sm leading-snug italic break-words border-t border-gray-50 pt-2">
+                      "{{review.reviewText}}"
+                    </p>
                   </div>
+                } @empty {
+                  <p class="text-gray-400 text-center py-4 italic text-sm">No gym reviews found.</p>
                 }
               </div>
             </div>
           </div>
 
-          <!-- Trainer Reviews -->
-          <div class="space-y-4">
-            <div class="bg-white border rounded-xl p-4 shadow-sm">
-              <h3 class="font-bold text-lg text-indigo-800 border-b pb-2 mb-2">Trainer Reviews ({{adminTrainerReviews.length}})</h3>
-              <div class="flex gap-2 mb-4 p-2 bg-red-50 rounded border border-red-100">
-                <input [(ngModel)]="deleteTrainerReviewId" type="number" placeholder="Review ID to Delete" class="flex-1 p-2 border rounded text-sm">
-                <button (click)="onDeleteTrainerReview()" class="bg-red-600 text-white px-3 rounded text-sm">Delete</button>
+          <div class="space-y-6">
+            <div class="bg-red-50 p-6 rounded-xl border-l-4 border-red-600 shadow-sm">
+              <h3 class="font-bold text-xl mb-4 text-red-700">Delete Trainer Review</h3>
+              <div class="flex gap-2">
+                <input [(ngModel)]="deleteTrainerReviewId" type="number" placeholder="Review ID"
+                       class="placeholder-gray-500 flex-1 p-3 border border-gray-300 rounded-lg
+                       focus:ring-2 focus:ring-red-300 outline-none bg-white">
+                <button (click)="onDeleteTrainerReview()" class="cursor-pointer bg-red-600
+                text-white px-6 rounded-lg hover:bg-red-700 transition-colors font-semibold">
+                  Delete
+                </button>
               </div>
-              <div class="max-h-[500px] overflow-y-auto space-y-2">
+            </div>
+
+            <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 max-h-[650px] overflow-y-auto">
+              <h3 class="font-bold text-lg mb-4 text-gray-800 sticky top-0
+              bg-gray-50 pb-2 flex justify-between items-center border-b">
+                Trainer Reviews ({{adminTrainerReviews.length}})
+              </h3>
+
+              <div class="space-y-2">
                 @for (review of adminTrainerReviews; track review.id) {
-                  <div class="p-3 bg-gray-50 border rounded text-sm">
-                    <div class="flex justify-between">
-                      <span class="font-bold text-gray-900">ID: {{review.id}}</span>
-                      <span class="text-xs text-gray-500">By: {{review.authorUsername}}</span>
+                  <div class="bg-white p-3 rounded-lg border border-gray-200 shadow-sm
+                  hover:border-indigo-400 transition-all">
+                    <div class="flex justify-between items-center mb-2 text-xs">
+                      <div class="flex items-center gap-3">
+                        <span class="text-yellow-600 font-bold">★ {{review.rating}}/5</span>
+                        <span class="text-gray-900 font-bold">{{review.authorUsername}}</span>
+                      </div>
+                      <div class="flex items-center gap-3 text-gray-500 font-mono">
+                        <span>Trainer: #{{review.entityId}}</span>
+                        <span class="bg-gray-100 px-1.5 py-0.5 rounded border text-[10px]">ID: {{review.id}}</span>
+                      </div>
                     </div>
-                    <p class="text-gray-700 mt-1">"{{review.reviewText}}" <span class="font-bold text-indigo-600">({{review.rating}}/5)</span></p>
-                    <p class="text-xs text-gray-400 mt-1">Trainer ID: {{review.entityId}}</p>
+
+                    <p class="text-gray-600 text-sm leading-snug italic break-words border-t border-gray-50 pt-2">
+                      "{{review.reviewText}}"
+                    </p>
                   </div>
+                } @empty {
+                  <p class="text-gray-400 text-center py-4 italic text-sm">No trainer reviews found.</p>
                 }
               </div>
             </div>
           </div>
+
         </div>
       }
 
-      <!-- USERS TAB -->
       @if (activeTab === 'users') {
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div class="lg:col-span-1">
             <div class="bg-red-50 border-l-4 border-red-600 p-6 rounded-xl shadow-sm sticky top-4">
-              <h4 class="font-bold text-xl text-red-800 mb-4">Delete User Account</h4>
-              <p class="text-red-600 text-sm mb-6">Permanently remove a user and all their associated data.</p>
+              <h4 class="font-bold text-xl text-red-700 mb-4">Delete User Account</h4>
+              <p class="text-sm mb-6">Permanently remove a user and all their associated data.</p>
 
               <div class="flex gap-2">
-                <input [(ngModel)]="userIdToDelete" type="number" placeholder="User ID" class="flex-1 p-3 border border-red-300 rounded-lg text-center font-mono">
-                <button (click)="onDeleteUser()" class="bg-red-600 text-white px-6 rounded-lg hover:bg-red-700 font-bold shadow-md">Delete</button>
+                <input [(ngModel)]="userIdToDelete" type="number" placeholder="User ID"
+                       class="placeholder-gray-500 flex-1 p-3 border border-red-300 rounded-lg text-center">
+                <button (click)="onDeleteUser()" class="cursor-pointer bg-red-600 text-white px-6 rounded-lg
+                hover:bg-red-700 shadow-md">Delete</button>
               </div>
             </div>
           </div>
@@ -236,11 +296,12 @@
               <tbody>
                 @for (user of adminUsers; track user.id) {
                   <tr class="border-b bg-white hover:bg-gray-100">
-                    <td class="px-4 py-3 font-mono font-bold">{{user.id}}</td>
-                    <td class="px-4 py-3 font-bold text-gray-900">{{user.username}}</td>
+                    <td class="px-4 py-3">{{user.id}}</td>
+                    <td class="px-4 py-3">{{user.username}}</td>
                     <td class="px-4 py-3">{{user.email}}</td>
                     <td class="px-4 py-3">
-                                    <span [class]="user.isTrainer ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-800'" class="px-2 py-1 rounded text-xs font-bold">
+                                    <span [class]="user.isTrainer ? 'bg-green-100 text-green-800' : 'bg-gray-100' +
+                                     'text-gray-800'" class="px-2 py-1 rounded text-xs font-bold">
                                         {{user.isTrainer ? 'YES' : 'NO'}}
                                     </span>
                     </td>
@@ -251,12 +312,11 @@
           </div>
         </div>
       }
-      <!-- APPLICATIONS TAB -->
+
       @if (activeTab === 'applications') {
         <div class="bg-white p-6 rounded-xl border border-gray-200">
-          <h3 class="font-bold text-xl mb-6 text-purple-800 flex items-center gap-2">
-            <span>Pending Trainer Applications</span>
-            <span class="bg-purple-100 text-purple-800 text-sm px-2 py-1 rounded-full">{{pendingApplications.length}}</span>
+          <h3 class="font-bold text-xl mb-6 flex items-center gap-2">
+            Pending Trainer Applications ({{pendingApplications.length}})
           </h3>
 
           @if (pendingApplications.length === 0) {
@@ -265,17 +325,20 @@
 
           <div class="grid gap-4">
             @for (app of pendingApplications; track app.id) {
-              <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg border hover:shadow-md transition">
+              <div class="flex justify-between items-center p-4 bg-gray-50 rounded-lg border border-gray-400
+              hover:shadow-md transition-all">
                 <div>
                   <p class="font-bold text-lg">{{ app.username }}</p>
                   <p class="text-sm text-gray-600">Email: {{ app.email }}</p>
                   <p class="text-sm text-indigo-600 font-semibold">Specialty: {{ app.specialty }}</p>
                 </div>
                 <div class="flex gap-2">
-                  <button (click)="onApproveApplication(app.id)" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded shadow">
+                  <button (click)="onApproveApplication(app.id)" class="cursor-pointer bg-green-600 hover:bg-green-700
+                  text-white px-4 py-2 rounded-lg shadow transition-colors">
                     Approve
                   </button>
-                  <button (click)="onRejectApplication(app.id)" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded shadow">
+                  <button (click)="onRejectApplication(app.id)" class="cursor-pointer bg-red-600 hover:bg-red-700
+                  text-white px-4 py-2 rounded-lg shadow transition-colors">
                     Reject
                   </button>
                 </div>

@@ -56,7 +56,7 @@ const routeConfig: Routes = [
     canActivate: [authGuard]
   },
   {
-    path: 'bookings/:trainerId',
+    path: 'bookings/:username',
     component: TrainerBookingsView,
     title: 'Bookings',
     canActivate: [authGuard]
