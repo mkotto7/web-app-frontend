@@ -74,7 +74,7 @@ export class MembershipView implements OnInit {
 
     const payload = { tier: tierName };
 
-    this.http.put('/api/users/me/membership', payload).subscribe({
+    this.http.put('/api/users/me/memberships', payload).subscribe({
       next: () => {
         this.isLoading.set(false);
         this.statusMessage.set({ type: 'success', text: `Successfully subscribed to ${tierName}!` });
