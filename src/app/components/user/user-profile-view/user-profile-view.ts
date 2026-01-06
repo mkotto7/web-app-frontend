@@ -21,7 +21,7 @@ import {TrainerApplicationService} from '../../../services/trainer-application-s
 export class UserProfileView implements OnInit {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
-  private readonly route = inject(ActivatedRoute); // Inject route
+  private readonly route = inject(ActivatedRoute);
   private readonly userService = inject(UserService);
 
   private readonly fb = inject(FormBuilder);
