@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { CommonModule, NgClass } from '@angular/common';
 import { AuthService } from '../../../services/auth.service';
 import { Router } from '@angular/router';
+import {HttpErrorResponse} from '@angular/common/http';
 
 @Component({
   selector: 'app-register',
@@ -20,6 +21,7 @@ export class Register implements OnInit {
   submitted: boolean = false;
   registrationSuccessful: boolean = false;
   registrationFailed : boolean = false;
+  errorMessage: string | null = null;
   selectedFile: File | null = null;
   previewUrl: string | null = null;
   private readonly router: Router = inject(Router);
@@ -51,7 +53,6 @@ export class Register implements OnInit {
     formData.set("email", this.registerForm.get("email")?.value);
     formData.set("password", this.registerForm.get("password")?.value);
     if (this.selectedFile) {
-      // Some characters like '[' break the request, so we just get the extension and add a default name
       const extension = this.selectedFile.name.split('.').pop();
       const filename = `avatar.${extension}`;
       formData.set("file", this.selectedFile, filename);
@@ -64,8 +65,13 @@ export class Register implements OnInit {
           void this.router.navigate(['/login'])
         }, 1200)
       },
-      error: (err) => {
+      error: (err: HttpErrorResponse) => {
         this.registrationFailed = true;
+        if (err.error?.message) {
+          this.errorMessage = err.error.message;
+        } else {
+          this.errorMessage = "Registration failed, please try again."
+        }
       }
     });
   }
@@ -74,6 +80,7 @@ export class Register implements OnInit {
     this.submitted = false;
     this.selectedFile = null;
     this.previewUrl = null;
+    this.errorMessage = null;
     this.registrationSuccessful = false;
     this.registrationFailed = false;
     this.registerForm.reset();

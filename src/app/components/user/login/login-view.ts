@@ -3,6 +3,7 @@ import { AuthService } from '../../../services/auth.service'
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { Router} from '@angular/router';
+import {HttpErrorResponse} from '@angular/common/http';
 
 @Component({
   selector: 'app-login',
@@ -20,6 +21,7 @@ export class LoginView implements OnInit {
   submitted: boolean = false;
   loginSuccessful: boolean = false;
   loginFailed: boolean = false;
+  errorMessage: string | null = null;
   private readonly router: Router = inject(Router);
   private readonly authService = inject(AuthService);
 
@@ -52,8 +54,13 @@ export class LoginView implements OnInit {
           void this.router.navigate(['/'])
         }, 1200)
       },
-      error: () => {
+      error: (err: HttpErrorResponse) => {
         this.loginFailed = true;
+        if (err.error?.message) {
+          this.errorMessage = err.error.message;
+        } else {
+          this.errorMessage = "Login failed, please try again.";
+        }
       }
     });
   }

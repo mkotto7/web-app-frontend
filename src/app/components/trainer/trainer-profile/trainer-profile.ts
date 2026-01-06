@@ -80,10 +80,13 @@ export class TrainerProfile implements OnInit{
         this.loadBookings();
         setTimeout(() => this.bookingSuccess.set(null), 3000);
       },
-      error: (err: any) => {
+      error: (err: HttpErrorResponse) => {
         this.isSubmitting.set(false);
-        const errorBody = err.error as HttpErrorResponse;
-        this.bookingError.set(errorBody.message);
+        if (err.error?.message) {
+          this.bookingError.set(err.error.message);
+        } else {
+          this.bookingError.set("Failed to create booking.");
+        }
       },
     });
   }
